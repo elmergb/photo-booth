@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 C:/Users/edwar/source/repos/Pitik-Photobooth
+
+
+ Test Files  4 passed (4)
+      Tests  18 passed (18)
+   Start at  02:17:22
+   Duration  21.07s (environment 88%, setup 8%, import 2%, tests 1%, transform 1%)
+

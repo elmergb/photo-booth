@@ -1,8 +1,9 @@
 # Architecture
 
-> Phase 1 update: architecture approved; Windows 11 x64 is primary and macOS Apple Silicon (including M5) is secondary and unverified. Implementation is confined to Phase 1. See [Phase 1 implementation](PHASE_1_IMPLEMENTATION.md) for delivered behavior versus the future design below.
+> Phase 2 superseding status: Phase 1 approved; camera setup, automatic capture, optional silent video, private session storage and gallery are implemented. The earlier Phase 1/future-roadmap prose below is historical where it conflicts. See [Phase 2 implementation](PHASE_2_IMPLEMENTATION.md) for current behavior, verified results and pending physical/macOS acceptance. Phase 3 is not authorized.
 
-Approved architecture; Phase 1 foundation implemented. Supporting contracts are in [Domain models](DOMAIN_MODELS.md); delivery gates are in [Development roadmap](DEVELOPMENT_ROADMAP.md).
+
+Approved architecture; Phase 2 camera/media foundation implemented. See CAMERA_ENGINE.md and SESSION_STORAGE.md for current controller/worker contracts. Supporting contracts are in [Domain models](DOMAIN_MODELS.md); delivery gates are in [Development roadmap](DEVELOPMENT_ROADMAP.md).
 
 ## Process boundaries
 
@@ -26,7 +27,7 @@ Shared modules contain plain domain data, runtime schemas, compatibility checks,
 
 ## Proposed folders
 
-Only documentation exists now. Create the following incrementally, not as empty placeholder modules:
+The following Phase 0 target structure remains a roadmap. Phase 2 uses src/main/media for the worker/service, src/renderer/features/camera for capture, and features/gallery for session viewing. Future editor/cart/delivery modules are not created merely as placeholders:
 
 ```text
 README.md

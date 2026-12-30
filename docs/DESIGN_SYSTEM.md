@@ -1,5 +1,7 @@
 # Theme D design system
 
+> Phase 2 superseding status: Phase 1 approved; camera setup, automatic capture, optional silent video, private session storage and gallery are implemented. The earlier Phase 1/future-roadmap prose below is historical where it conflicts. See [Phase 2 implementation](PHASE_2_IMPLEMENTATION.md) for current behavior, verified results and pending physical/macOS acceptance. Phase 3 is not authorized.
+
 Authority: `src/renderer/styles/theme.css`. Warm ivory `#FFFCF8`, violet `#7000E8`, hover `#5D00C7`, lavender `#EEDFFF`, pink `#FFDCEB`, ink `#111111`, muted `#626262`, border `#D5CFD8`. Solid fills and restrained preview shadows follow the references. Corners range from 16px controls to 60px welcome panels; core panel radius is 28px. Interaction duration is 140ms, disabled by reduced-motion preference. Spacing follows 4/8/12/16/24/32/48px with compact-height overrides.
 
 Inter Variable normal and true italic weights are bundled through Fontsource (OFL-1.1). Heavy italic headings/buttons establish the identity; settings/body labels stay upright. No remote font request is needed. Display sizes scale by viewport, with explicit 768px-height adjustments. Lucide supplies consistent licensed outline icons. Product compositions and the portrait illustration are original SVG/CSS artwork, not photos extracted from the supplied mockups.
@@ -11,3 +13,7 @@ Desktop screens use gallery + preview with independently scrolling galleries. At
 Original preview artwork is labeled as an illustration in the selection flow. All six template treatments reuse normalized slot geometry; preview photos are illustrative, not live or simulated camera output. Calendar dates use actual month/year calculations. The retro-computer treatment is an original Pitik Studio composition, without third-party application branding/assets.
 
 For delivered screenshots and outstanding manual accessibility checks, see [Testing](TESTING.md).
+
+## Phase 2 camera and gallery
+
+Additional customer-facing camera/gallery layout rules live in src/renderer/styles/camera.css. Standard preview and immersive mode share the same video element/controller. Settings/options and photo grids scroll independently; capture controls remain reachable. Gallery previews show actual saved media with per-photo presentation mirroring. Synthetic screenshots are stored separately under screenshots/phase2.

@@ -1,5 +1,7 @@
 # Development setup
 
+> Phase 2 superseding status: Phase 1 approved; camera setup, automatic capture, optional silent video, private session storage and gallery are implemented. The earlier Phase 1/future-roadmap prose below is historical where it conflicts. See [Phase 2 implementation](PHASE_2_IMPLEMENTATION.md) for current behavior, verified results and pending physical/macOS acceptance. Phase 3 is not authorized.
+
 Project: `C:\Users\edwar\source\repos\Pitik-Photobooth`. Use this directory, not ContentProtectionMonitor. Its original seven planning documents were copied, never moved or edited in the original directory.
 
 ## Requirements and commands
@@ -34,12 +36,12 @@ No permanent PATH, global tooling or PowerShell policy changes were made. The la
 | `npm run lint` | ESLint for source and tests |
 | `npm test` | Unit, configuration and component tests |
 | `npm run build` | Offline renderer assets plus bundled main/preload |
-| `npm run test:e2e` | Launch built Electron, exercise both branches, capture screenshots |
+| `npm run test:e2e` | Launch development Electron/Vite with an explicit synthetic camera; exercise capture/video/gallery/storage without physical webcam |
 | `npm run native:smoke` | Built Electron SQLite/Sharp smoke test with temporary data |
 | `npm run package:dir` | Build Windows x64 unpacked package |
 | `npm run package:win` | Build Windows x64 unsigned NSIS installer |
 
-Run `npm run build` before E2E/native smoke. Main/preload changes require restarting `dev`. Keep package operations sequential with builds: Vite replaces hashed output files. One `package-lock.json` is the dependency source of truth. There is no Git repository yet; the lockfile exists on disk, but no commit is claimed.
+Run `npm run build` before E2E/native smoke. Main/preload changes require restarting `dev`. Keep package operations sequential with builds: Vite replaces hashed output files. One `package-lock.json` is the dependency source of truth. The project now has an existing Git repository. No commits were created by this Phase 2 implementation.
 
 ## Native modules
 

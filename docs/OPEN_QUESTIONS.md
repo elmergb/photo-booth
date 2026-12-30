@@ -1,5 +1,13 @@
 # Open questions and decision register
 
+## Approved Phase 2 decisions
+
+Phase 1 is approved and Phase 2 is authorized. Customer-adjustable preview/save mirroring preserves natural immutable originals. Offline procedural beep/shutter with mute is approved. Automatic three-second inter-round preparation is approved. Optional explicitly consented continuous and per-shot silent recording modes are approved. Configurable inactivity and both standard/immersive camera presentations are approved. Initial configurable defaults: ten inactive minutes, 60-second warning, three-second clips, 64MiB reserve and 24-hour interrupted-session retention. The latter retention/resource values are documented recommendations pending operational review, not finalized legal/event policy.
+
+B1/B3 and inactivity behavior are resolved for this phase. B2 hardware budgets, attended recovery access, final retention policy, physical output sizes, export/quantity, LAN privacy, signing and Mac/M5 hardware verification remain open for their phases. Export, assignment/editor/cart and QR are deferred. Phase 3 has not started and needs explicit approval.
+
+The Phase 0/1 register below is historical; this section and PHASE_2_IMPLEMENTATION.md govern current status.
+
 Status: A1–A4 and B9 approved by the Phase 1 request. Proposed defaults below are recommendations, not approvals. Answering a later-stage question is not necessary to review the architectural direction. Phase 1 is authorized and implemented. Phase 2 still requires explicit approval. Routine recommended defaults are authorized for review later.
 
 ## Approved decisions
@@ -21,9 +29,9 @@ If A1 alone is approved, Phase 1 can proceed with the current folder and provisi
 
 | ID | Decision requested | Proposed default | Needed by |
 | --- | --- | --- | --- |
-| B1 | Save originals mirrored like preview, or natural camera orientation? | Mirror preview on; saved original unmirrored; product mirroring independently editable | Phase 2 camera UX |
+| B1 | Save originals mirrored like preview, or natural camera orientation? | Approved: mirror preview on; save-as-shown on; preserve natural immutable original and per-photo presentation metadata | Phase 2 camera UX |
 | B2 | Maximum session duration, photo/video counts and storage budget on event laptops? | Preserve requested per-run maximum 24; configure session limits from measured disk/memory capacity, warning before another run | Phase 2 resource policy; no invented hardware budget |
-| B3 | Video pause behavior and required mobile formats? | Silent native recording; pause/resume if reliable, otherwise labeled segments; no guaranteed MP4 conversion initially | Phase 2; conversion may justify FFmpeg later |
+| B3 | Video pause behavior and required mobile formats? | Approved: optional consented silent continuous and per-shot modes; native pause/resume with segmented fallback; no guaranteed MP4 conversion | Phase 2; conversion may justify FFmpeg later |
 | B4 | Inactivity, retention and recovery policy? | Warn after 10 inactive minutes outside capture/export, allow 60 seconds to continue; seal ended sessions and promptly delete; sealed interrupted sessions retained up to 24 hours | Phase 2 lifecycle, finalize in Phase 4 |
 | B5 | Who may recover interrupted customer sessions without exposing them to the next customer? | Attended local recovery through an explicitly agreed operator control; no previous-customer photos in customer Welcome and no admin dashboard | Phase 2 recovery boundary; needed before commercial deployment |
 | B6 | Exact product sizes, safe areas/bleed and initial compatibility matrix? | Agree a dimension table before authoring final templates; 300 DPI only for products with approved physical dimensions | Phase 3 output specifications |

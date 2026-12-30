@@ -1,0 +1,1 @@
+PASS: Vite development server, preload and Electron Welcome startup

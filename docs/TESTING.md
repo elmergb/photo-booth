@@ -1,5 +1,7 @@
 # Testing
 
+> Phase 2 superseding status: Phase 1 approved; camera setup, automatic capture, optional silent video, private session storage and gallery are implemented. The earlier Phase 1/future-roadmap prose below is historical where it conflicts. See [Phase 2 implementation](PHASE_2_IMPLEMENTATION.md) for current behavior, verified results and pending physical/macOS acceptance. Phase 3 is not authorized.
+
 Run from the dedicated PITIK directory with the Node version described in [Development setup](DEVELOPMENT_SETUP.md).
 
 ```bat
@@ -13,13 +15,15 @@ npm run package:win
 node scripts\package-smoke.cjs
 ```
 
-The source suite has **18 tests in four files**, covering valid/invalid catalog loading, duplicate IDs, missing references/assets, geometry/repeated mappings, calendar leap dates, combined search/category/favorites, compatibility, both navigation branches, back preservation, dependent selection invalidation, new-session favorite clearing, component preview updates/empty reset, and invalid override fallback to known-good/defaults. Test fixtures do not register tests through imports.
+The original Phase 1 suite has **18 tests in four files**; the current Phase 2 suite has **67 tests in ten files**, covering catalog validation/fallback, navigation/filter regression, capture settings and timing, pause/resume/cancel, media persistence/recovery/isolation, recording lifecycle/failures, timing-stall protection and inactivity/privacy. Test fixtures do not register tests through imports. See PHASE_2_MANUAL_TESTING.md for current camera/gallery acceptance.
 
 Native smoke creates a temporary SQLite database, writes/reads, closes/reopens, and produces/verifies a 50×40 Sharp PNG thumbnail. It removes only its newly created temporary directory. Development and packaged evidence are separate JSON reports. Native operations are not exposed to the customer renderer.
 
 Electron workflow automation captures five stages at 1366×768, 1440×900, 1920×1080 and 980×700 and rejects document overflow at those dimensions. It exercises product-first and photo-first branches, search/reset and validates sandbox/contextIsolation/nodeIntegration preferences. Reports and screenshots are under this docs directory. Automation uses a temporary Electron user-data directory and does not touch customer configuration.
 
-## Manual review checklist
+## Historical Phase 1 review checklist
+
+Use PHASE_2_MANUAL_TESTING.md for current camera/gallery acceptance. Boundary-only statements below describe the earlier Phase 1 test scope.
 
 1. Start `npm run dev`; confirm no camera permission prompt appears and both Welcome choices have equal emphasis.
 2. Choose a Product; select each product and inspect its updated preview/digital-only notice. No price or printing action should appear.

@@ -1,8 +1,8 @@
 {
   "name": "pitik-photobooth",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "PITIK offline photo booth — Phase 1",
+  "description": "PITIK offline photo booth — Phase 2 camera and sessions",
   "author": "PITIK",
   "license": "UNLICENSED",
   "main": "dist/main.cjs",
@@ -11,12 +11,14 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src tests",
     "test": "vitest run",
-    "test:e2e": "node scripts/e2e.mjs",
+    "test:e2e": "node scripts/phase2-e2e.mjs",
     "build": "node scripts/build.mjs",
     "package:win": "npm run build && electron-builder --win nsis --x64",
     "package:dir": "npm run build && electron-builder --win --x64 --dir",
     "postinstall": "node scripts/check-native.cjs",
-    "native:smoke": "node scripts/native-smoke.cjs"
+    "native:smoke": "node scripts/native-smoke.cjs",
+    "dev:smoke": "node scripts/dev.mjs --smoke",
+    "test:docs": "node scripts/verify-docs.cjs"
   },
   "dependencies": {
     "react": "19.3.1",
@@ -55,7 +57,7 @@
     "appId": "com.pitik.photobooth",
     "productName": "Pitik",
     "directories": {
-      "output": "release"
+      "output": "release/phase2"
     },
     "files": [
       "dist/**/*",
@@ -84,7 +86,11 @@
     },
     "mac": {
       "target": "dmg",
-      "category": "public.app-category.photography"
+      "category": "public.app-category.photography",
+      "extendInfo": {
+        "NSCameraUsageDescription": "Pitik uses the camera only in camera setup to capture your photos and optional silent videos."
+      },
+      "entitlements": "assets/branding/entitlements.mac.plist"
     },
     "nsis": {
       "oneClick": false,

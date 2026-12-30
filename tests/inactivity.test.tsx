@@ -1,0 +1,15 @@
+import {beforeEach,afterEach,it,expect,vi} from 'vitest';
+import {act,render,screen,fireEvent} from '@testing-library/react';
+import {SessionLifecycle} from '../src/renderer/app/SessionLifecycle';
+import {cameraRuntime} from '../src/renderer/features/camera/runtime';
+import {begin,resetSession,useSession} from '../src/renderer/stores/session';
+import {cameraConfigSchema} from '../src/shared/camera';
+import raw from '../config/camera.json';
+const config={...cameraConfigSchema.parse(raw),inactivityMinutes:.01,warningSeconds:5};
+beforeEach(()=>{vi.useFakeTimers();resetSession();begin('photos');Object.defineProperty(HTMLDialogElement.prototype,'showModal',{configurable:true,value:function(this:HTMLDialogElement){this.setAttribute('open','')}});Object.defineProperty(HTMLDialogElement.prototype,'close',{configurable:true,value:function(this:HTMLDialogElement){this.removeAttribute('open')}})});
+afterEach(()=>{vi.useRealTimers();vi.restoreAllMocks()});
+it('warns before inactivity reset and lets the customer continue',async()=>{const end=vi.spyOn(cameraRuntime,'end').mockResolvedValue();render(<SessionLifecycle config={config}/>);await act(async()=>{await vi.advanceTimersByTimeAsync(1000)});expect(screen.getByRole('dialog')).toBeInTheDocument();fireEvent.click(screen.getByRole('button',{name:'Continue Session'}));expect(screen.queryByRole('dialog')).not.toBeInTheDocument();expect(end).not.toHaveBeenCalled()});
+it('ends only after the warning grace period',async()=>{const end=vi.spyOn(cameraRuntime,'end').mockResolvedValue();render(<SessionLifecycle config={config}/>);await act(async()=>{await vi.advanceTimersByTimeAsync(5999)});expect(end).not.toHaveBeenCalled();await act(async()=>{await vi.advanceTimersByTimeAsync(1)});expect(end).toHaveBeenCalledTimes(1)});
+it('does not reset during active capture',async()=>{vi.spyOn(cameraRuntime.engine,'busy','get').mockReturnValue(true);const end=vi.spyOn(cameraRuntime,'end').mockResolvedValue();render(<SessionLifecycle config={config}/>);await act(async()=>{await vi.advanceTimersByTimeAsync(60000)});expect(end).not.toHaveBeenCalled();expect(screen.queryByRole('dialog')).not.toBeInTheDocument()});
+it('still expires an existing session after back navigation to Welcome',async()=>{useSession.setState({stage:'welcome'});render(<SessionLifecycle config={config}/>);await act(async()=>{await vi.advanceTimersByTimeAsync(1000)});expect(screen.getByRole('dialog')).toBeInTheDocument()});
+it.each(['saving','finalizing'] as const)('never expires a paused run during %s',async phase=>{const state=cameraRuntime.engine.state;cameraRuntime.engine.state={...state,phase,paused:true};vi.spyOn(cameraRuntime.engine,'busy','get').mockReturnValue(true);const end=vi.spyOn(cameraRuntime,'end').mockResolvedValue();try{render(<SessionLifecycle config={config}/>);await act(async()=>{await vi.advanceTimersByTimeAsync(60000)});expect(end).not.toHaveBeenCalled();expect(screen.queryByRole('dialog')).not.toBeInTheDocument()}finally{cameraRuntime.engine.state=state}});

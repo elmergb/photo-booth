@@ -1,5 +1,7 @@
 # Catalog configuration
 
+> Phase 2 superseding status: Phase 1 approved; camera setup, automatic capture, optional silent video, private session storage and gallery are implemented. The earlier Phase 1/future-roadmap prose below is historical where it conflicts. See [Phase 2 implementation](PHASE_2_IMPLEMENTATION.md) for current behavior, verified results and pending physical/macOS acceptance. Phase 3 is not authorized.
+
 Bundled defaults: `config/application.json`, `products.json`, `layouts.json`, `templates.json`. Zod and semantic validation in `src/shared/catalog.ts` define the executable contract. Main loads the files and sends only validated data through preload. Templates are data, never executable scripts.
 
 Electron uses its platform-specific `app.getPath('userData')` directory, with a writable `config` subdirectory and optional `assets` tree. To override the catalog, copy **all four** bundled JSON files into that config directory and edit those copies. Restart the app to reload. Resources inside an installed application are read-only defaults. A successful complete override is atomically saved as `catalog-known-good.json`. Invalid overrides fall back to that snapshot, or bundled defaults when none exists, with an expandable warning. Invalid bundled defaults cause a startup error rather than unsafe data loading. First launch works with no overrides.
@@ -65,3 +67,7 @@ Coordinates are normalized to the output canvas. Dimensions are provisional digi
 Asset paths are restricted to local `assets/...` SVG/PNG/JPG/WebP files with lower-case safe names. Paths and real filesystem targets must remain in a validated asset root; remote URLs, traversal, missing assets and symlink escapes are rejected. Place commercially licensed assets under userData/assets or bundled assets, with license records. Arbitrary SVG embedding/import is not an editor capability; artwork is displayed as images under a restrictive CSP.
 
 When changing a product/layout during a session, compatible selections survive and incompatible dependents clear. There is no automatic selection of a hidden template. Future safe-area/bleed and scene contracts remain planned Phase 3 work; do not invent physical dimensions by editing this Phase 1 catalog.
+
+## Phase 2 camera/session configuration
+
+config/camera.json is an independently validated optional override under userData/config. It controls capture defaults, recording bitrate/clip duration, storage reserve, inactivity warning and interrupted retention. It has its own known-good fallback and does not require copying the catalog files. Recording and consent must remain false in defaults. Customer changes never write to this file. See CAMERA_ENGINE.md and SESSION_STORAGE.md.

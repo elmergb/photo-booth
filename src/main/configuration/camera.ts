@@ -1,0 +1,4 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {cameraConfigSchema} from '../../shared/camera';
+export async function loadCameraConfig(root:string,user:string){const parse=async(file:string)=>cameraConfigSchema.parse(JSON.parse(await fs.readFile(file,'utf8')));const defaults=await parse(path.join(root,'config/camera.json'));const file=path.join(user,'config/camera.json');try{await fs.access(file)}catch{return {config:defaults}}try{const config=await parse(file);await fs.writeFile(file+'.good.tmp',JSON.stringify(config));await fs.rename(file+'.good.tmp',file+'.good');return {config}}catch{try{return {config:await parse(file+'.good'),warning:'Camera configuration rejected. Using the last valid settings.'}}catch{return {config:defaults,warning:'Camera configuration rejected. Using bundled settings.'}}}}

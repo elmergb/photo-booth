@@ -1,8 +1,9 @@
 # Domain models and relationships
 
-> Phase 1 update: architecture approved; Windows 11 x64 is primary and macOS Apple Silicon (including M5) is secondary and unverified. Implementation is confined to Phase 1. See [Phase 1 implementation](PHASE_1_IMPLEMENTATION.md) for delivered behavior versus the future design below.
+> Phase 2 superseding status: Phase 1 approved; camera setup, automatic capture, optional silent video, private session storage and gallery are implemented. The earlier Phase 1/future-roadmap prose below is historical where it conflicts. See [Phase 2 implementation](PHASE_2_IMPLEMENTATION.md) for current behavior, verified results and pending physical/macOS acceptance. Phase 3 is not authorized.
 
-These are proposed contracts, not source files or final SQL migrations. IDs are opaque UUIDs; timestamps use UTC. Configuration and scene documents have explicit schema versions. Cross-entity ownership and compatibility checks are mandatory in addition to shape validation.
+
+Media/session contracts in src/shared/camera.ts and src/shared/domain.ts and private per-session SQLite schema are implemented in Phase 2. Product editing/cart/export models below remain future contracts. IDs are opaque UUIDs; timestamps use UTC. Configuration and scene documents have explicit schema versions. Cross-entity ownership and compatibility checks are mandatory in addition to shape validation.
 
 ## Catalog configuration
 

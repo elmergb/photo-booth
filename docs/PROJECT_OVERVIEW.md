@@ -1,8 +1,9 @@
 # Project overview
 
-> Phase 1 update: architecture approved; Windows 11 x64 is primary and macOS Apple Silicon (including M5) is secondary and unverified. Implementation is confined to Phase 1. See [Phase 1 implementation](PHASE_1_IMPLEMENTATION.md) for delivered behavior versus the future design below.
+> Phase 2 superseding status: Phase 1 approved; camera setup, automatic capture, optional silent video, private session storage and gallery are implemented. The earlier Phase 1/future-roadmap prose below is historical where it conflicts. See [Phase 2 implementation](PHASE_2_IMPLEMENTATION.md) for current behavior, verified results and pending physical/macOS acceptance. Phase 3 is not authorized.
 
-Status: architecture approved; Phase 1 implementation. See [README](../README.md) for the inspected environment and [decision register](OPEN_QUESTIONS.md) for approval.
+
+Status: architecture approved; Phase 2 implementation. See [README](../README.md) for the inspected environment and [decision register](OPEN_QUESTIONS.md) for approval.
 
 ## Product objectives
 

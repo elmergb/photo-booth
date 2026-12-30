@@ -1,0 +1,21 @@
+Screenshot: welcome-1366
+Screenshot: welcome-1440
+Screenshot: welcome-1920
+Screenshot: welcome-980
+Screenshot: products-1366
+Screenshot: products-1440
+Screenshot: products-1920
+Screenshot: products-980
+Screenshot: layouts-1366
+Screenshot: layouts-1440
+Screenshot: layouts-1920
+Screenshot: layouts-980
+Screenshot: templates-1366
+Screenshot: templates-1440
+Screenshot: templates-1920
+Screenshot: templates-980
+Screenshot: camera-boundary-1366
+Screenshot: camera-boundary-1440
+Screenshot: camera-boundary-1920
+Screenshot: camera-boundary-980
+PASS: both branches, offline reload, fullscreen, search/reset, sizes, security and screenshots

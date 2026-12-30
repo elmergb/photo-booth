@@ -1,0 +1,1 @@
+{"schemaVersion":1,"defaults":{"countdown":5,"shots":4,"rounds":2,"preparation":3,"mirrorPreview":true,"saveAsShown":true,"sound":true,"video":false,"consent":false,"videoMode":"continuous","clipSeconds":3},"inactivityMinutes":10,"warningSeconds":60,"reserveMB":64,"videoBitsPerSecond":4000000,"interruptedRetentionHours":24}

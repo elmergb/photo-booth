@@ -1,8 +1,9 @@
 # Customer workflow
 
-> Phase 1 update: architecture approved; Windows 11 x64 is primary and macOS Apple Silicon (including M5) is secondary and unverified. Implementation is confined to Phase 1. See [Phase 1 implementation](PHASE_1_IMPLEMENTATION.md) for delivered behavior versus the future design below.
+> Phase 2 superseding status: Phase 1 approved; camera setup, automatic capture, optional silent video, private session storage and gallery are implemented. The earlier Phase 1/future-roadmap prose below is historical where it conflicts. See [Phase 2 implementation](PHASE_2_IMPLEMENTATION.md) for current behavior, verified results and pending physical/macOS acceptance. Phase 3 is not authorized.
 
-Proposed customer behavior. All screens and services remain unimplemented. See [Architecture](ARCHITECTURE.md) for capture transitions and privacy boundaries.
+
+Welcome, catalog selections, camera, automatic capture, video and gallery are implemented through Phase 2. Assignment/editor/cart/export/QR steps below remain future target behavior. See [Architecture](ARCHITECTURE.md) for capture transitions and privacy boundaries.
 
 ## Product-first path
 
@@ -32,7 +33,7 @@ Setup requests camera access when needed and offers available devices, preview, 
 
 PLAY starts one run. Show remaining countdown, shot/round progress, feedback and confirmed thumbnails. Advance between shots and rounds automatically. Pause/Resume and Cancel are available; a pause during a save settles that shot before stopping. Cancel opens confirmation while capture scheduling is frozen. Confirm preserves saved photos and returns to gallery; dismiss returns to paused state with Resume. A zero-photo cancelled run returns to setup or an empty gallery with a take-photos action.
 
-Permission denial shows steps to re-enable access; unavailable/busy/disconnected cameras offer retry or device selection. Capture/storage failure preserves completed photos, explains whether retry is safe and allows gallery/export. A video warning does not stop still capture unless storage or the shared camera stream is affected. Unplug, sleep and app interruption never silently resume capture. See the state machine for idempotent recovery behavior.
+Permission denial shows steps to re-enable access; unavailable/busy/disconnected cameras offer retry or device selection. Capture/storage failure preserves completed photos, explains whether retry is safe and allows gallery; digital export remains Phase 4. A video warning does not stop still capture unless storage or the shared camera stream is affected. Unplug, sleep and app interruption never silently resume capture. See the state machine for idempotent recovery behavior.
 
 ## Assignment, editor and cart
 

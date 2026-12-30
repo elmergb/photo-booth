@@ -11,3 +11,7 @@ The reference screenshots are visual guidance only and are not shipped with the 
 | Lucide React icons | `lucide-react` | ISC; retain dependency license |
 
 Direct dependency licenses and engine/peer metadata are recorded in `dependency-metadata.json`. TypeScript's selected version is 6.0.3 (Apache-2.0); other installed versions are pinned in package.json/package-lock.json. React/Electron/Vite/Tailwind/Zustand/Zod/better-sqlite3/Electron Builder and most test tools are MIT; Sharp/Playwright/esbuild/TypeScript use permissive licenses as recorded by their packages. Sharp's libvips and Electron/Chromium include additional third-party notices; retain their shipped license files. The metadata ledger is a dependency inventory, not a complete transitive legal review. Before commercial distribution, audit the resolved transitive packages and bundled notices. The application itself currently declares `UNLICENSED` (private proprietary project), not an open-source license grant.
+
+## Phase 2 effects and test media
+
+Countdown/shutter tones are original procedural Web Audio effects in src/renderer/features/camera/sounds.ts; there is no music, download or external service. The moving LEFT/RIGHT/SIMULATED test pattern is original canvas artwork compiled only for development. Documentation screenshots contain synthetic frames only; no private webcam/customer photos are included.
