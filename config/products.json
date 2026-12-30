@@ -1,0 +1,149 @@
+[
+  {
+    "id": "strip",
+    "name": "Photo Strip",
+    "description": "Four moments. One little keepsake.",
+    "layoutIds": [
+      "strip3",
+      "strip4"
+    ],
+    "previewAsset": "assets/preview-images/portrait.svg",
+    "delivery": [
+      "digital"
+    ],
+    "available": true,
+    "sortOrder": 0
+  },
+  {
+    "id": "double",
+    "name": "Double Photo Strip",
+    "description": "One for you. One for your person.",
+    "layoutIds": [
+      "double"
+    ],
+    "previewAsset": "assets/preview-images/portrait.svg",
+    "delivery": [
+      "digital"
+    ],
+    "available": true,
+    "sortOrder": 1
+  },
+  {
+    "id": "classic",
+    "name": "Classic 4R",
+    "description": "A classic, with a little personality.",
+    "layoutIds": [
+      "pair",
+      "grid",
+      "feature",
+      "custom"
+    ],
+    "previewAsset": "assets/preview-images/portrait.svg",
+    "delivery": [
+      "digital"
+    ],
+    "available": true,
+    "sortOrder": 2
+  },
+  {
+    "id": "portrait",
+    "name": "Single Portrait",
+    "description": "Your main-character moment.",
+    "layoutIds": [
+      "single"
+    ],
+    "previewAsset": "assets/preview-images/portrait.svg",
+    "delivery": [
+      "digital"
+    ],
+    "available": true,
+    "sortOrder": 3
+  },
+  {
+    "id": "polaroid",
+    "name": "Polaroid Style",
+    "description": "A small frame for a big memory.",
+    "layoutIds": [
+      "single"
+    ],
+    "previewAsset": "assets/preview-images/portrait.svg",
+    "delivery": [
+      "digital"
+    ],
+    "available": true,
+    "sortOrder": 4
+  },
+  {
+    "id": "keychain",
+    "name": "Photo Keychain",
+    "description": "A pocket-sized digital design.",
+    "layoutIds": [
+      "single"
+    ],
+    "previewAsset": "assets/preview-images/portrait.svg",
+    "delivery": [
+      "digital"
+    ],
+    "available": true,
+    "sortOrder": 5
+  },
+  {
+    "id": "magnet",
+    "name": "Photo Magnet",
+    "description": "A memory worth sticking with.",
+    "layoutIds": [
+      "single"
+    ],
+    "previewAsset": "assets/preview-images/portrait.svg",
+    "delivery": [
+      "digital"
+    ],
+    "available": true,
+    "sortOrder": 6
+  },
+  {
+    "id": "calendar",
+    "name": "Calendar",
+    "description": "Make every day a good photo day.",
+    "layoutIds": [
+      "single"
+    ],
+    "previewAsset": "assets/preview-images/portrait.svg",
+    "delivery": [
+      "digital"
+    ],
+    "available": true,
+    "sortOrder": 7
+  },
+  {
+    "id": "wallet",
+    "name": "Wallet Size",
+    "description": "Keep your favorite faces close.",
+    "layoutIds": [
+      "single",
+      "pair"
+    ],
+    "previewAsset": "assets/preview-images/portrait.svg",
+    "delivery": [
+      "digital"
+    ],
+    "available": true,
+    "sortOrder": 8
+  },
+  {
+    "id": "collage",
+    "name": "Digital Collage",
+    "description": "More moments in one frame.",
+    "layoutIds": [
+      "grid",
+      "feature",
+      "custom"
+    ],
+    "previewAsset": "assets/preview-images/portrait.svg",
+    "delivery": [
+      "digital"
+    ],
+    "available": true,
+    "sortOrder": 9
+  }
+]

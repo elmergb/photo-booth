@@ -1,0 +1,20 @@
+import {z} from 'zod';
+const id=z.string().regex(/^[a-z][a-z0-9-]*$/);
+const asset=z.string().regex(/^assets\/[a-z0-9/-]+\.(svg|png|jpg|webp)$/);
+const slot=z.object({id,assignment:id,x:z.number().min(0).max(1),y:z.number().min(0).max(1),w:z.number().positive().max(1),h:z.number().positive().max(1)}).strict();
+const layout=z.object({id,name:z.string().min(1),width:z.number().int().min(100).max(8000),height:z.number().int().min(100).max(8000),aspectRatio:z.number().positive(),slots:z.array(slot).min(1).max(24)}).strict();
+const product=z.object({id,name:z.string().min(1),description:z.string(),layoutIds:z.array(id).min(1),previewAsset:asset,delivery:z.array(z.literal('digital')).min(1),available:z.boolean(),sortOrder:z.number().int()}).strict();
+const template=z.object({id,name:z.string().min(1),categoryIds:z.array(id).min(1),tags:z.array(z.string()),layoutIds:z.array(id).min(1),style:z.enum(['paint','calendar','blue','film','scrapbook','editorial']),color:z.string().regex(/^#[0-9a-f]{6}$/i),asset,available:z.boolean()}).strict();
+export const catalogSchema=z.object({application:z.object({schemaVersion:z.literal(1),title:z.string().min(1),printing:z.literal(false)}).strict(),products:z.array(product).min(1),layouts:z.array(layout).min(1),categories:z.array(z.object({id,name:z.string().min(1)}).strict()),templates:z.array(template).min(1)}).strict().superRefine((c,ctx)=>{
+ const error=(path:(string|number)[],message:string)=>ctx.addIssue({code:'custom',path,message});
+ for(const key of ['products','layouts','templates','categories'] as const){const seen=new Set<string>();c[key].forEach((x,i)=>{if(seen.has(x.id))error([key,i,'id'],'Duplicate ID: '+x.id);seen.add(x.id);});}
+ c.products.forEach((p,i)=>p.layoutIds.forEach(l=>{if(!c.layouts.some(x=>x.id===l))error(['products',i,'layoutIds'],'Unknown layout: '+l);}));
+ c.templates.forEach((t,i)=>{t.layoutIds.forEach(l=>{if(!c.layouts.some(x=>x.id===l))error(['templates',i,'layoutIds'],'Unknown layout: '+l);});t.categoryIds.forEach(k=>{if(!c.categories.some(x=>x.id===k))error(['templates',i,'categoryIds'],'Unknown category: '+k);});});
+ c.layouts.forEach((l,i)=>{if(Math.abs(l.width/l.height-l.aspectRatio)>.001)error(['layouts',i,'aspectRatio'],'Aspect ratio differs from dimensions');if(l.width*l.height>24000000)error(['layouts',i],'Output exceeds 24 megapixels');const seen=new Set<string>();l.slots.forEach((s,j)=>{if(seen.has(s.id))error(['layouts',i,'slots',j,'id'],'Duplicate slot');seen.add(s.id);if(s.x+s.w>1.00001||s.y+s.h>1.00001)error(['layouts',i,'slots',j],'Slot extends outside output');if(!l.slots.some(x=>x.id===s.assignment&&x.assignment===x.id))error(['layouts',i,'slots',j,'assignment'],'Repeated slot must point directly to a primary slot');});});
+});
+export type Catalog=z.infer<typeof catalogSchema>;
+export type Product=Catalog['products'][number];export type Layout=Catalog['layouts'][number];export type Template=Catalog['templates'][number];
+export function validateCatalog(raw:unknown,exists?:(p:string)=>boolean):Catalog{const c=catalogSchema.parse(raw);if(exists){for(const a of [...c.products.map(p=>p.previewAsset),...c.templates.map(t=>t.asset)])if(!exists(a))throw Error('Missing or unsafe asset: '+a);}return c;}
+export const photoCount=(l:Layout)=>new Set(l.slots.map(s=>s.assignment)).size;
+export function filterTemplates(c:Catalog,layoutId:string|undefined,query:string,category:string,favorites:string[]){return c.templates.filter(t=>t.available&&(!layoutId||t.layoutIds.includes(layoutId))&&[t.name,...t.tags,...t.categoryIds.map(id=>c.categories.find(k=>k.id===id)?.name??'')].join(' ').toLowerCase().includes(query.toLowerCase().trim())&&(category==='all'||(category==='favorites'?favorites.includes(t.id):t.categoryIds.includes(category))));}
+export function calendarDays(year:number,month:number){const first=new Date(Date.UTC(year,month,1)).getUTCDay();return [...Array<null>(first).fill(null),...Array.from({length:new Date(Date.UTC(year,month+1,0)).getUTCDate()},(_,i)=>i+1)];}

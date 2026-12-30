@@ -1,0 +1,36 @@
+{
+  "status": "pass",
+  "packaged": false,
+  "security": {
+    "sandbox": true,
+    "nodeIntegration": false,
+    "contextIsolation": true
+  },
+  "screenshots": [
+    "camera-boundary-1366.png",
+    "camera-boundary-1440.png",
+    "camera-boundary-1920.png",
+    "camera-boundary-980.png",
+    "camera-boundary.png",
+    "layouts-1366.png",
+    "layouts-1440.png",
+    "layouts-1920.png",
+    "layouts-980.png",
+    "layouts.png",
+    "products-1366.png",
+    "products-1440.png",
+    "products-1920.png",
+    "products-980.png",
+    "products.png",
+    "templates-1366.png",
+    "templates-1440.png",
+    "templates-1920.png",
+    "templates-980.png",
+    "templates.png",
+    "welcome-1366.png",
+    "welcome-1440.png",
+    "welcome-1920.png",
+    "welcome-980.png"
+  ],
+  "pageErrors": []
+}

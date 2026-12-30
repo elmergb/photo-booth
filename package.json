@@ -1,0 +1,99 @@
+{
+  "name": "pitik-photobooth",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PITIK offline photo booth — Phase 1",
+  "author": "PITIK",
+  "license": "UNLICENSED",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests",
+    "test": "vitest run",
+    "test:e2e": "node scripts/e2e.mjs",
+    "build": "node scripts/build.mjs",
+    "package:win": "npm run build && electron-builder --win nsis --x64",
+    "package:dir": "npm run build && electron-builder --win --x64 --dir",
+    "postinstall": "node scripts/check-native.cjs",
+    "native:smoke": "node scripts/native-smoke.cjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zustand": "5.1.1",
+    "zod": "4.6.7",
+    "better-sqlite3": "13.2.0",
+    "sharp": "0.35.6",
+    "lucide-react": "1.97.0",
+    "@fontsource-variable/inter": "6.0.2"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "typescript": "6.0.3",
+    "vite": "8.4.6",
+    "@vitejs/plugin-react": "6.4.0",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/vite": "4.3.5",
+    "electron-builder": "26.18.0",
+    "vitest": "5.1.2",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/jest-dom": "8.0.0",
+    "jsdom": "31.3.0",
+    "eslint": "10.17.0",
+    "@eslint/js": "10.0.1",
+    "typescript-eslint": "8.79.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/node": "26.6.12",
+    "@types/better-sqlite3": "9.6.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1"
+  },
+  "build": {
+    "appId": "com.pitik.photobooth",
+    "productName": "Pitik",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "config",
+        "to": "config"
+      },
+      {
+        "from": "assets",
+        "to": "assets"
+      }
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "**/*.node",
+      "node_modules/sharp/**/*",
+      "node_modules/@img/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/branding/pitik.ico",
+      "signExecutable": false
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.photography"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "npmRebuild": false
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0 <25"
+  }
+}

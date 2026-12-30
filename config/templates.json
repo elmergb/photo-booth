@@ -1,0 +1,202 @@
+{
+  "categories": [
+    {
+      "id": "retro",
+      "name": "Retro Computer"
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage"
+    },
+    {
+      "id": "korean",
+      "name": "Korean"
+    },
+    {
+      "id": "y2k",
+      "name": "Y2K"
+    },
+    {
+      "id": "editorial",
+      "name": "Editorial"
+    },
+    {
+      "id": "scrapbook",
+      "name": "Scrapbook"
+    },
+    {
+      "id": "minimal",
+      "name": "Minimalist"
+    },
+    {
+      "id": "film",
+      "name": "Film"
+    },
+    {
+      "id": "events",
+      "name": "Special Events"
+    }
+  ],
+  "templates": [
+    {
+      "id": "paint",
+      "name": "Retro Paint",
+      "categoryIds": [
+        "retro"
+      ],
+      "tags": [
+        "Retro Paint",
+        "retro",
+        "paint"
+      ],
+      "layoutIds": [
+        "single",
+        "pair",
+        "strip3",
+        "strip4",
+        "double",
+        "grid",
+        "feature",
+        "custom"
+      ],
+      "style": "paint",
+      "color": "#c7c7c7",
+      "asset": "assets/preview-images/portrait.svg",
+      "available": true
+    },
+    {
+      "id": "pinoy",
+      "name": "Classic Filipino Calendar",
+      "categoryIds": [
+        "calendar"
+      ],
+      "tags": [
+        "Classic Filipino Calendar",
+        "calendar",
+        "calendar"
+      ],
+      "layoutIds": [
+        "single",
+        "pair",
+        "strip3",
+        "strip4",
+        "double",
+        "grid",
+        "feature",
+        "custom"
+      ],
+      "style": "calendar",
+      "color": "#fff6e9",
+      "asset": "assets/preview-images/portrait.svg",
+      "available": true
+    },
+    {
+      "id": "blue",
+      "name": "Blue Year",
+      "categoryIds": [
+        "calendar"
+      ],
+      "tags": [
+        "Blue Year",
+        "calendar",
+        "blue"
+      ],
+      "layoutIds": [
+        "single",
+        "pair",
+        "strip3",
+        "strip4",
+        "double",
+        "grid",
+        "feature",
+        "custom"
+      ],
+      "style": "blue",
+      "color": "#a9c5dc",
+      "asset": "assets/preview-images/portrait.svg",
+      "available": true
+    },
+    {
+      "id": "film",
+      "name": "Film Club",
+      "categoryIds": [
+        "film"
+      ],
+      "tags": [
+        "Film Club",
+        "film",
+        "film"
+      ],
+      "layoutIds": [
+        "single",
+        "pair",
+        "strip3",
+        "strip4",
+        "double",
+        "grid",
+        "feature",
+        "custom"
+      ],
+      "style": "film",
+      "color": "#191919",
+      "asset": "assets/preview-images/portrait.svg",
+      "available": true
+    },
+    {
+      "id": "scrap",
+      "name": "Scrapbook",
+      "categoryIds": [
+        "scrapbook"
+      ],
+      "tags": [
+        "Scrapbook",
+        "scrapbook",
+        "scrapbook"
+      ],
+      "layoutIds": [
+        "single",
+        "pair",
+        "strip3",
+        "strip4",
+        "double",
+        "grid",
+        "feature",
+        "custom"
+      ],
+      "style": "scrapbook",
+      "color": "#ead9bf",
+      "asset": "assets/preview-images/portrait.svg",
+      "available": true
+    },
+    {
+      "id": "cover",
+      "name": "Magazine Cover",
+      "categoryIds": [
+        "editorial"
+      ],
+      "tags": [
+        "Magazine Cover",
+        "editorial",
+        "editorial"
+      ],
+      "layoutIds": [
+        "single",
+        "pair",
+        "strip3",
+        "strip4",
+        "double",
+        "grid",
+        "feature",
+        "custom"
+      ],
+      "style": "editorial",
+      "color": "#f6e5e2",
+      "asset": "assets/preview-images/portrait.svg",
+      "available": true
+    }
+  ]
+}
