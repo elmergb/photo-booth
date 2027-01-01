@@ -1,3 +1,6 @@
+import {commerceRequestSchema,type CartItem,type DeliveryStatus} from './commerce';
+import {draftRequestSchema} from './design/resources';
+import type {DesignDraft} from './design/model';
 import {z} from 'zod';
 export const captureSettingsSchema=z.object({countdown:z.number().int().min(3).max(15),shots:z.number().int().min(1).max(8),rounds:z.number().int().min(1).max(3),preparation:z.number().int().min(0).max(15),mirrorPreview:z.boolean(),saveAsShown:z.boolean(),sound:z.boolean(),video:z.boolean(),consent:z.boolean(),videoMode:z.enum(['continuous','per-shot']),clipSeconds:z.number().int().min(1).max(15)}).strict().refine(s=>!s.video||s.consent,{message:'Recording requires your explicit consent',path:['consent']});
 export type CaptureSettings=z.infer<typeof captureSettingsSchema>;
@@ -14,7 +17,7 @@ export const uuid=z.string().uuid();
 const bytes=z.instanceof(Uint8Array).refine(b=>b.byteLength>0&&b.byteLength<=32*1024*1024,'Media payload must be 1 byte to 32MB');
 const scope={sessionId:uuid};
 export const mediaRequestSchema=z.discriminatedUnion('op',[
- z.object({op:z.literal('open'),...scope}),z.object({op:z.literal('list'),...scope}),z.object({op:z.literal('end'),...scope}),
+ ...commerceRequestSchema.options,...draftRequestSchema.options,z.object({op:z.literal('capturePolicy'),...scope,mode:z.enum(['free','product']),productId:z.string().optional(),layoutId:z.string().optional()}).strict(),z.object({op:z.literal('open'),...scope}),z.object({op:z.literal('list'),...scope}),z.object({op:z.literal('end'),...scope}),
  z.object({op:z.literal('startRun'),...scope,runId:uuid,settings:captureSettingsSchema,width:z.number().int().min(1).max(8192),height:z.number().int().min(1).max(8192)}),
  z.object({op:z.literal('finishRun'),...scope,runId:uuid,status:z.enum(['completed','cancelled','error'])}),
  z.object({op:z.literal('photo'),...scope,runId:uuid,id:uuid,index:z.number().int().min(0).max(23),bytes,mirrored:z.boolean(),source:z.enum(['camera','simulation'])}),
@@ -23,5 +26,5 @@ export const mediaRequestSchema=z.discriminatedUnion('op',[
  z.object({op:z.literal('finishVideo'),...scope,id:uuid}),z.object({op:z.literal('confirmVideo'),...scope,id:uuid,duration:z.number().nonnegative().max(86400)}),z.object({op:z.literal('failVideo'),...scope,id:uuid})
 ]);
 export type MediaRequest=z.infer<typeof mediaRequestSchema>;
-export interface MediaResult {photos?:Photo[];videos?:Recording[];photo?:Photo;warning?:string;freeBytes?:number;estimatedBytes?:number;video?:Recording}
+export interface MediaResult {cart?:CartItem[];delivery?:DeliveryStatus;drafts?:{document:DesignDraft;previewAssetId:string|null}[];draft?:{document:DesignDraft;previewAssetId:string|null};photos?:Photo[];videos?:Recording[];photo?:Photo;warning?:string;freeBytes?:number;estimatedBytes?:number;video?:Recording}
 export const mediaUrl=(sessionId:string,id:string)=>`pitik://media/${sessionId}/${id}`;

@@ -1,7 +1,6 @@
 # Architecture
 
-> Phase 2 superseding status: Phase 1 approved; camera setup, automatic capture, optional silent video, private session storage and gallery are implemented. The earlier Phase 1/future-roadmap prose below is historical where it conflicts. See [Phase 2 implementation](PHASE_2_IMPLEMENTATION.md) for current behavior, verified results and pending physical/macOS acceptance. Phase 3 is not authorized.
-
+> Phase 5 current status: version 0.5.0 adds independent temporary QR delivery snapshots and a mobile gallery. Ordinary End Session clears the desktop customer and source session while ready delivery snapshots keep their fixed remaining lifetime. App close, expiry, explicit revocation or interface loss ends access. Permanent exports remain separate. Physical phone acceptance is unverified. See [Phase 5 implementation](PHASE_5_IMPLEMENTATION.md). Older phase notes below are historical where they conflict.
 
 Approved architecture; Phase 2 camera/media foundation implemented. See CAMERA_ENGINE.md and SESSION_STORAGE.md for current controller/worker contracts. Supporting contracts are in [Domain models](DOMAIN_MODELS.md); delivery gates are in [Development roadmap](DEVELOPMENT_ROADMAP.md).
 
@@ -166,12 +165,22 @@ Do not log photos, video, access tokens or private customer paths. Avoid localSt
 
 Proposed privacy defaults pending approval: inactivity warning after 10 minutes of customer inactivity outside active capture/export, 60-second opportunity to continue, then session end; ended sessions immediately leave customer access and are queued for cleanup. Interrupted sessions remain sealed for up to 24 hours for attended recovery. A fresh customer must never see a recovery thumbnail or previous media. Until an operator recovery control is agreed, keep recovery inaccessible in the customer flow rather than inventing an admin dashboard.
 
-Cleanup is idempotent and restricted to resolved application-owned session roots. Reject symlinks/reparse-point escapes and never follow an arbitrary stored path. Revoke delivery grants, stop recording/streams, drain or cancel writes, close SQLite, clear UI, tombstone the session and delete private files with retry on locks. Retry sealed cleanup on next startup before admitting customers. Normal deletion is not guaranteed forensic erasure, particularly on SSDs. Retention policy and storage ceilings remain configurable.
+Cleanup is idempotent and restricted to resolved application-owned session roots. Reject symlinks/reparse-point escapes and never follow an arbitrary stored path. Detach active-session access while retaining only ready independent delivery snapshots until their existing expiry; stop recording/streams, drain or cancel writes, close SQLite, clear UI, tombstone the session and delete private files with retry on locks. Retry sealed cleanup on next startup before admitting customers. Normal deletion is not guaranteed forensic erasure, particularly on SSDs. Retention policy and storage ceilings remain configurable.
 
 Permanent exports use a native destination dialog and live outside temporary session roots. Reject destinations inside managed temporary storage. Use collision-safe names, temporary output writes, manifest and completion checks; preserve completed outputs when another item fails. User-requested overwrite needs explicit confirmation. Export cancellation/failure must not delete an existing destination file. Session cleanup never traverses export destinations.
 
 ## Local delivery, Phase 5 only
 
-After local export works, an embedded server may publish an explicit allowlist of one session's chosen delivery copies. An unpredictable token from established platform APIs identifies a short-lived grant; expiry, revocation and session end are checked per request. Bind only to the user-approved interface, expose no directory listing/path parameters, validate file IDs and impose request limits. Support image/video downloads and safe filenames; mobile page uses no remote assets.
+After local export works, an embedded server may publish an explicit allowlist of one session's chosen delivery copies. An unpredictable token from established platform APIs identifies a short-lived grant; expiry, revocation and snapshot membership are checked per request. Ordinary session end does not revoke a prepared independent snapshot. Bind only to the user-approved interface, expose no directory listing/path parameters, validate file IDs and impose request limits. Support image/video downloads and safe filenames; mobile page uses no remote assets.
 
 Use a real reachable address before displaying a QR. Same-network reachability, firewalls, guest Wi-Fi/client isolation and interface changes can prevent access. A desktop self-check does not prove phone reachability; show that limitation and always retain local export. Plain HTTP LAN delivery is not confidential against network observers; propose trusted private LANs only, explicit disclosure, and a later separately reviewed TLS option if required. Do not claim the token makes transport encrypted. Expire/revoke links and remove delivery copies on cleanup without touching permanent exports.
+
+
+## Phase 3 implementation update
+
+The editor lives in src/renderer/features/designs, its validated domain in src/shared/design, and SQLite/resource services in src/main/design. The existing media worker handles typed draft operations; preload remains restricted. Fabric instances stay outside stores and persistence. See [renderer](RENDERING_ENGINE.md) and [draft architecture](DESIGN_DRAFTS.md). The private pitik scheme enables canvas CORS with a trusted initiator check and trusted-origin response headers; active-session authorization/path containment remain mandatory. Sandbox, web security and context isolation stay enabled. See [Electron protocol documentation](https://www.electronjs.org/docs/latest/api/protocol/).
+
+
+## Phase 4 update
+
+The existing media worker now owns cart/export tables and file publishing. Main owns the native destination picker and an isolated sandboxed Chromium renderer using the shared Fabric scene builder with original assets. Only that renderer can call its task/completion IPC; the regular UI cannot submit filesystem destinations. No server or new image-rendering dependency was added. See [the concise Phase 4 guide](PHASE_4_IMPLEMENTATION.md).

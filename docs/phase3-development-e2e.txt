@@ -1,0 +1,24 @@
+3:38:54 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+3:38:55 AM [vite] (client) [optimizer] scanning dependencies...
+3:38:56 AM [vite] (client) [optimizer] bundling dependencies...
+Screenshot fixed-product-camera
+Screenshot assignment-1366
+Screenshot assignment-1440
+Screenshot assignment-1920
+Screenshot assignment-980
+Screenshot editor-base
+Screenshot editor-1366
+Screenshot editor-1440
+Screenshot editor-1920
+Screenshot editor-980
+Screenshot template-pinoy
+Screenshot template-blue
+Screenshot template-film
+Screenshot template-scrap
+Screenshot template-cover
+Screenshot template-paint
+Screenshot final-preview
+Screenshot final-preview
+Screenshot final-preview
+Screenshot my-designs
+PASS Phase 3 assignment/editor/reuse/persistence/privacy workflow

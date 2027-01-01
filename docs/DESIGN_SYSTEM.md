@@ -1,6 +1,6 @@
 # Theme D design system
 
-> Phase 2 superseding status: Phase 1 approved; camera setup, automatic capture, optional silent video, private session storage and gallery are implemented. The earlier Phase 1/future-roadmap prose below is historical where it conflicts. See [Phase 2 implementation](PHASE_2_IMPLEMENTATION.md) for current behavior, verified results and pending physical/macOS acceptance. Phase 3 is not authorized.
+> Phase 4 current status: version 0.4.0 adds cart selection, original-source PNG/JPEG rendering, permanent local saving and camera/customer controls. Older phase notes below remain historical where they conflict. See [Phase 4 implementation](PHASE_4_IMPLEMENTATION.md) for current behavior, safety limits and owner checks. Phase 5 has not started.
 
 Authority: `src/renderer/styles/theme.css`. Warm ivory `#FFFCF8`, violet `#7000E8`, hover `#5D00C7`, lavender `#EEDFFF`, pink `#FFDCEB`, ink `#111111`, muted `#626262`, border `#D5CFD8`. Solid fills and restrained preview shadows follow the references. Corners range from 16px controls to 60px welcome panels; core panel radius is 28px. Interaction duration is 140ms, disabled by reduced-motion preference. Spacing follows 4/8/12/16/24/32/48px with compact-height overrides.
 
@@ -17,3 +17,13 @@ For delivered screenshots and outstanding manual accessibility checks, see [Test
 ## Phase 2 camera and gallery
 
 Additional customer-facing camera/gallery layout rules live in src/renderer/styles/camera.css. Standard preview and immersive mode share the same video element/controller. Settings/options and photo grids scroll independently; capture controls remain reachable. Gallery previews show actual saved media with per-photo presentation mirroring. Synthetic screenshots are stored separately under screenshots/phase2.
+
+
+## Phase 3 implementation update
+
+Assignment/editor/preview/My Designs retain Theme D tokens. A lavender stage, view zoom, independently scrolling tools and seven progressively disclosed tools fit laptop screens. See [screenshots and observations](PHASE_3_IMPLEMENTATION.md) and [controls](CREATIVE_EDITOR.md).
+
+
+## Phase 4 update
+
+Camera shots and quantities use equal-sided grid steppers with centered tabular numerals. Rounds use direct segmented buttons, countdown uses presets/slider, and mirror/video controls use switches. Theme D cart/save screens use a focused summary and actual progress; owner acceptance replaces exhaustive screenshot sweeps. See [the concise Phase 4 guide](PHASE_4_IMPLEMENTATION.md).

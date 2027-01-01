@@ -1,0 +1,33 @@
+{
+  "version": "0.5.0",
+  "sourceMatchesPackage": true,
+  "checkedBuildFiles": 47,
+  "mismatches": [],
+  "configMatches": true,
+  "dependencies": {
+    "qrcode": "1.5.4",
+    "yazl": "3.3.1",
+    "better-sqlite3": "13.2.0",
+    "sharp": "0.35.6"
+  },
+  "testDecoderExcluded": true,
+  "previousReleases": [
+    {
+      "phase": 1,
+      "preserved": true
+    },
+    {
+      "phase": 2,
+      "preserved": true
+    },
+    {
+      "phase": 3,
+      "preserved": true
+    },
+    {
+      "phase": 4,
+      "preserved": true
+    }
+  ],
+  "executable": "C:\\Users\\edwar\\source\\repos\\Pitik-Photobooth\\release\\phase5\\win-unpacked\\Pitik.exe"
+}

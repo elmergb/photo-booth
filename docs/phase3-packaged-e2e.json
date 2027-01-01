@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "packaged": true,
+  "version": "0.3.0",
+  "physicalCameraUsed": false,
+  "initialDevicePixelRatio": 2,
+  "editorScale": {
+    "devicePixelRatio": 2,
+    "backingScale": 1.997982805821046
+  },
+  "devicePixelRatio": 1,
+  "previewMeanAbsoluteDifferences": [
+    2.4776,
+    0.25852345679012345,
+    0.39484938271604936
+  ],
+  "memory": [
+    {
+      "type": "Browser",
+      "workingSetKiB": 169008
+    },
+    {
+      "type": "GPU",
+      "workingSetKiB": 184152
+    },
+    {
+      "type": "Utility",
+      "workingSetKiB": 44488
+    },
+    {
+      "type": "Tab",
+      "workingSetKiB": 221820
+    },
+    {
+      "type": "Utility",
+      "workingSetKiB": 92560
+    },
+    {
+      "type": "Utility",
+      "workingSetKiB": 122048
+    }
+  ],
+  "templates": 6,
+  "stickers": 24,
+  "photoReuseAndOriginalHashes": true,
+  "pageErrors": []
+}

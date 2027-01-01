@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "version": "0.4.0",
+  "physicalCameraUsed": false,
+  "originalDimensions": [
+    3200,
+    2400
+  ],
+  "pngDimensions": [
+    2400,
+    3000
+  ],
+  "jpegDimensions": [
+    1200,
+    1500
+  ],
+  "fineDetailDeviation": 35.43916477571101,
+  "doubleStripMeanDifference": 4.692033677540924e-7,
+  "videoBytesPreserved": true,
+  "cancelPreservesSession": true,
+  "endPreservesExports": true,
+  "sourceSha256": "f747dcb0b2f0e9df9e2816b3c15df6bed1a9e1471a67d18165c2fbf656176a9f"
+}

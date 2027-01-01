@@ -1,6 +1,6 @@
 # Catalog configuration
 
-> Phase 2 superseding status: Phase 1 approved; camera setup, automatic capture, optional silent video, private session storage and gallery are implemented. The earlier Phase 1/future-roadmap prose below is historical where it conflicts. See [Phase 2 implementation](PHASE_2_IMPLEMENTATION.md) for current behavior, verified results and pending physical/macOS acceptance. Phase 3 is not authorized.
+> Phase 3 current status: version 0.3.0 implements fixed product shot counts, actual photo assignment, independent session drafts, the Fabric creative editor and shared preview. Earlier roadmap/Phase 1–2 prose below is historical where it conflicts. See [Phase 3 implementation](PHASE_3_IMPLEMENTATION.md) for verification and remaining manual acceptance. Phase 4 has not started.
 
 Bundled defaults: `config/application.json`, `products.json`, `layouts.json`, `templates.json`. Zod and semantic validation in `src/shared/catalog.ts` define the executable contract. Main loads the files and sends only validated data through preload. Templates are data, never executable scripts.
 
@@ -71,3 +71,8 @@ When changing a product/layout during a session, compatible selections survive a
 ## Phase 2 camera/session configuration
 
 config/camera.json is an independently validated optional override under userData/config. It controls capture defaults, recording bitrate/clip duration, storage reserve, inactivity warning and interrupted retention. It has its own known-good fallback and does not require copying the catalog files. Recording and consent must remain false in defaults. Customer changes never write to this file. See CAMERA_ENGINE.md and SESSION_STORAGE.md.
+
+
+## Phase 3 implementation update
+
+Layouts support repeatCount and optional slot shape/radius/border. Template render metadata supplies photoArea, backgroundEditable and bounded background/decoration/foreground layers. Logical assignments determine capture count. See [template extension example](RENDERING_ENGINE.md) and [sticker configuration](DESIGN_DRAFTS.md). Composition dimensions are not approved physical print/bleed specifications.

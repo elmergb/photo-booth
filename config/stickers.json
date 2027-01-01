@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "stickers": [
+    {
+      "id": "pixel-heart",
+      "name": "Pixel Heart",
+      "category": "Hearts",
+      "asset": "assets/stickers/pixel-heart.svg"
+    },
+    {
+      "id": "love-letter",
+      "name": "Love Letter",
+      "category": "Hearts",
+      "asset": "assets/stickers/love-letter.svg"
+    },
+    {
+      "id": "double-heart",
+      "name": "Heart Duo",
+      "category": "Hearts",
+      "asset": "assets/stickers/double-heart.svg"
+    },
+    {
+      "id": "pixel-star",
+      "name": "Pixel Star",
+      "category": "Stars",
+      "asset": "assets/stickers/pixel-star.svg"
+    },
+    {
+      "id": "shooting-star",
+      "name": "Shooting Star",
+      "category": "Stars",
+      "asset": "assets/stickers/shooting-star.svg"
+    },
+    {
+      "id": "sparkles",
+      "name": "Sparkles",
+      "category": "Stars",
+      "asset": "assets/stickers/sparkles.svg"
+    },
+    {
+      "id": "daisy",
+      "name": "Daisy",
+      "category": "Flowers",
+      "asset": "assets/stickers/daisy.svg"
+    },
+    {
+      "id": "tulips",
+      "name": "Tulip Bouquet",
+      "category": "Flowers",
+      "asset": "assets/stickers/tulips.svg"
+    },
+    {
+      "id": "bloom",
+      "name": "Lilac Bloom",
+      "category": "Flowers",
+      "asset": "assets/stickers/bloom.svg"
+    },
+    {
+      "id": "cat",
+      "name": "Curious Cat",
+      "category": "Expressions",
+      "asset": "assets/stickers/cat.svg"
+    },
+    {
+      "id": "smile",
+      "name": "Happy Face",
+      "category": "Expressions",
+      "asset": "assets/stickers/smile.svg"
+    },
+    {
+      "id": "wink",
+      "name": "Wink",
+      "category": "Expressions",
+      "asset": "assets/stickers/wink.svg"
+    },
+    {
+      "id": "bow",
+      "name": "Pink Bow",
+      "category": "Ribbons",
+      "asset": "assets/stickers/bow.svg"
+    },
+    {
+      "id": "ribbon",
+      "name": "Lilac Ribbon",
+      "category": "Ribbons",
+      "asset": "assets/stickers/ribbon.svg"
+    },
+    {
+      "id": "ticket",
+      "name": "Admit Joy",
+      "category": "Ribbons",
+      "asset": "assets/stickers/ticket.svg"
+    },
+    {
+      "id": "camera",
+      "name": "Instant Camera",
+      "category": "Retro",
+      "asset": "assets/stickers/camera.svg"
+    },
+    {
+      "id": "disk",
+      "name": "Save the Moment",
+      "category": "Retro",
+      "asset": "assets/stickers/disk.svg"
+    },
+    {
+      "id": "computer",
+      "name": "Little Desktop",
+      "category": "Retro",
+      "asset": "assets/stickers/computer.svg"
+    },
+    {
+      "id": "pixel-flower",
+      "name": "Pixel Bloom",
+      "category": "Pixel Art",
+      "asset": "assets/stickers/pixel-flower.svg"
+    },
+    {
+      "id": "pixel-cloud",
+      "name": "Pixel Cloud",
+      "category": "Pixel Art",
+      "asset": "assets/stickers/pixel-cloud.svg"
+    },
+    {
+      "id": "pixel-bolt",
+      "name": "Pixel Bolt",
+      "category": "Pixel Art",
+      "asset": "assets/stickers/pixel-bolt.svg"
+    },
+    {
+      "id": "cherries",
+      "name": "Cherries",
+      "category": "Decorative elements",
+      "asset": "assets/stickers/cherries.svg"
+    },
+    {
+      "id": "rainbow",
+      "name": "Pastel Rainbow",
+      "category": "Decorative elements",
+      "asset": "assets/stickers/rainbow.svg"
+    },
+    {
+      "id": "tape",
+      "name": "Gingham Tape",
+      "category": "Decorative elements",
+      "asset": "assets/stickers/tape.svg"
+    }
+  ]
+}

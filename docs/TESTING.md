@@ -1,6 +1,6 @@
 # Testing
 
-> Phase 2 superseding status: Phase 1 approved; camera setup, automatic capture, optional silent video, private session storage and gallery are implemented. The earlier Phase 1/future-roadmap prose below is historical where it conflicts. See [Phase 2 implementation](PHASE_2_IMPLEMENTATION.md) for current behavior, verified results and pending physical/macOS acceptance. Phase 3 is not authorized.
+> Phase 3 current status: version 0.3.0 implements fixed product shot counts, actual photo assignment, independent session drafts, the Fabric creative editor and shared preview. Earlier roadmap/Phase 1–2 prose below is historical where it conflicts. See [Phase 3 implementation](PHASE_3_IMPLEMENTATION.md) for verification and remaining manual acceptance. Phase 4 has not started.
 
 Run from the dedicated PITIK directory with the Node version described in [Development setup](DEVELOPMENT_SETUP.md).
 
@@ -38,3 +38,10 @@ Use PHASE_2_MANUAL_TESTING.md for current camera/gallery acceptance. Boundary-on
 11. On a disposable config copy in userData/config, test an invalid reference and then malformed JSON; verify readable fallback warning. Do not edit installed resources.
 
 No real camera, recording, editor, cart, export or QR scenario is claimed tested in Phase 1. Physical high-DPI monitor behavior, full assistive-technology audit, installer install/uninstall and macOS tests require separate evidence. See [Phase 1 implementation](PHASE_1_IMPLEMENTATION.md) for the final pass/unverified record.
+
+
+## Phase 3 final verification
+
+102 tests in 14 files pass, preserving the 67-test baseline. TypeScript strict, ESLint, production build, final Phase 2 media regression, development/packaged Phase 3 workflows and development/packaged SQLite/Sharp checks passed. The packaged workflow runs offline with explicitly labeled synthetic images, checks all stickers, exercises six templates, compares editor/preview pixels and verifies independent photo reuse/deletion/privacy. A 24-photo plus earlier-run storage case is covered by native tests. Software high-DPI canvas backing scale is verified at 2. No physical camera is automatically opened. See [full report and evidence](PHASE_3_IMPLEMENTATION.md) and [remaining manual checks](PHASE_3_MANUAL_TESTING.md).
+
+Run npm run build before Electron integration checks. Use npm run test:e2e for the existing camera/video regression, npm run test:e2e:phase3 for the editor flow, and node scripts/phase3-packaged-e2e.mjs for the packaged offline/scaling flow. The latter requires the separate Phase 3 package. Run node scripts/phase3-release-check.cjs to check current-build byte equality and artifact checksums. Do not rebuild dist while packaging: freeze the build inputs until packaging completes.

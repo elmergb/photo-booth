@@ -186,7 +186,8 @@
         "assignment": "p3"
       }
     ],
-    "aspectRatio": 0.6666666666666666
+    "aspectRatio": 0.6666666666666666,
+    "repeatCount": 2
   },
   {
     "id": "grid",

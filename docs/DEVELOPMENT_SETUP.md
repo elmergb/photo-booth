@@ -1,6 +1,6 @@
 # Development setup
 
-> Phase 2 superseding status: Phase 1 approved; camera setup, automatic capture, optional silent video, private session storage and gallery are implemented. The earlier Phase 1/future-roadmap prose below is historical where it conflicts. See [Phase 2 implementation](PHASE_2_IMPLEMENTATION.md) for current behavior, verified results and pending physical/macOS acceptance. Phase 3 is not authorized.
+> Phase 3 current status: version 0.3.0 implements fixed product shot counts, actual photo assignment, independent session drafts, the Fabric creative editor and shared preview. Earlier roadmap/Phase 1–2 prose below is historical where it conflicts. See [Phase 3 implementation](PHASE_3_IMPLEMENTATION.md) for verification and remaining manual acceptance. Phase 4 has not started.
 
 Project: `C:\Users\edwar\source\repos\Pitik-Photobooth`. Use this directory, not ContentProtectionMonitor. Its original seven planning documents were copied, never moved or edited in the original directory.
 
@@ -50,3 +50,8 @@ better-sqlite3 13.2.0 ships Node-API prebuilds including Windows x64/arm64 and D
 Electron's install hook downloads its runtime. If installation was interrupted before this completed, run `node node_modules\electron\install.js`, then rerun the checks. Do not disable the sandbox to fix native dependencies; they run only in main's non-UI smoke path.
 
 macOS and Apple Silicon runtime/packaging remain unverified. Do not infer macOS support from the presence of Darwin binary files. See [Testing](TESTING.md) and the implementation report for actual results.
+
+
+## Phase 3 implementation update
+
+Current release artifacts are release/phase3, version 0.3.0. The ordinary launcher still uses port 5173; isolated integration tests use 5187 to avoid a running user server. Fabric browser code is vendored with provenance; npm ci adds no node-canvas. Font packages contain local WOFF/OFL assets. See [README commands](../README.md).

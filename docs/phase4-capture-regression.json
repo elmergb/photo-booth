@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "version": "0.4.0",
+  "packaged": false,
+  "physicalCameraUsed": false,
+  "initialDevicePixelRatio": 1,
+  "syntheticCaptureVerified": true,
+  "recordingModes": [
+    "continuous",
+    "per-shot"
+  ],
+  "pageErrors": []
+}

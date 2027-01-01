@@ -1,0 +1,50 @@
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 2381 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/renderer/index.html                                                          0.67 kB │ gzip:   0.41 kB
+dist/renderer/assets/press-start-2p-greek-400-normal-D6gRGFsM.woff2               6.14 kB
+dist/renderer/assets/cormorant-garamond-vietnamese-400-normal-DtmW6-Vv.woff2      6.16 kB
+dist/renderer/assets/press-start-2p-cyrillic-ext-400-normal-DhEgSvNS.woff2        6.33 kB
+dist/renderer/assets/press-start-2p-cyrillic-400-normal-6IizFlN5.woff2            6.43 kB
+dist/renderer/assets/bebas-neue-extra-400-normal-DohW9ho4.woff2                   6.52 kB
+dist/renderer/assets/cormorant-garamond-extra-400-normal-_Pfe18d6.woff2           7.52 kB
+dist/renderer/assets/caveat-extra-400-normal-5RGMoF9c.woff2                       7.67 kB
+dist/renderer/assets/bebas-neue-latin-ext-400-normal-CqW_hIwV.woff2               8.53 kB
+dist/renderer/assets/press-start-2p-latin-ext-400-normal-C-YCHM8p.woff2           9.22 kB
+dist/renderer/assets/inter-vietnamese-wght-normal-BnELliOh.woff2                  9.44 kB
+dist/renderer/assets/inter-vietnamese-wght-italic--uwJVvsL.woff2                  9.76 kB
+dist/renderer/assets/inter-greek-ext-wght-normal-C3crNfvN.woff2                  10.53 kB
+dist/renderer/assets/inter-greek-ext-wght-italic-BQKhN9g2.woff2                  11.08 kB
+dist/renderer/assets/cormorant-garamond-cyrillic-400-normal-C8syeRnC.woff2       11.88 kB
+dist/renderer/assets/press-start-2p-latin-400-normal-Bysbw2JZ.woff2              12.01 kB
+dist/renderer/assets/bebas-neue-latin-400-normal-BV3IBCKR.woff2                  12.94 kB
+dist/renderer/assets/cormorant-garamond-cyrillic-ext-400-normal-DYBJ_dDs.woff2   13.05 kB
+dist/renderer/assets/caveat-latin-ext-400-normal-CNspOCup.woff2                  17.14 kB
+dist/renderer/assets/inter-cyrillic-wght-normal-D0yUc97B.woff2                   18.08 kB
+dist/renderer/assets/inter-greek-wght-normal-BtSaepdR.woff2                      18.30 kB
+dist/renderer/assets/cormorant-garamond-latin-ext-400-normal-CscruLBa.woff2      18.98 kB
+dist/renderer/assets/inter-cyrillic-wght-italic-mDXhCBEt.woff2                   19.07 kB
+dist/renderer/assets/inter-greek-wght-italic-BQGJdLSx.woff2                      19.71 kB
+dist/renderer/assets/caveat-cyrillic-ext-400-normal-nblqTKum.woff2               22.90 kB
+dist/renderer/assets/cormorant-garamond-latin-400-normal-D0s88_GI.woff2          22.99 kB
+dist/renderer/assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2               25.00 kB
+dist/renderer/assets/inter-cyrillic-ext-wght-italic-Cc7baCm1.woff2               26.45 kB
+dist/renderer/assets/caveat-cyrillic-400-normal-Cx53q8jg.woff2                   44.11 kB
+dist/renderer/assets/caveat-latin-400-normal-DgxzbMEg.woff2                      48.01 kB
+dist/renderer/assets/inter-latin-wght-normal-CKz6SPC4.woff2                      49.23 kB
+dist/renderer/assets/inter-latin-wght-italic-D0tzDqxq.woff2                      52.23 kB
+dist/renderer/assets/inter-latin-ext-wght-normal-CF-CbOKD.woff2                  82.58 kB
+dist/renderer/assets/inter-latin-ext-wght-italic-DKw3tABB.woff2                  88.94 kB
+dist/renderer/assets/inter-extra-wght-normal-dNoCuWtW.woff2                     104.48 kB
+dist/renderer/assets/inter-extra-wght-italic-DwNOXbGj.woff2                     111.48 kB
+dist/renderer/assets/index-DG0XxRCu.css                                          65.85 kB │ gzip:  18.03 kB
+dist/renderer/assets/index-BldhoS1_.js                                          714.50 kB │ gzip: 216.72 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.74s

@@ -35,3 +35,8 @@ Original procedural Web Audio beep/shutter effects work offline and need no audi
 Development builds expose an explicit simulated test camera and a developer-only sessionStorage selection used by automation. It draws readable LEFT/RIGHT markers and SIMULATED text into a moving canvas stream. It does not silently replace a failed real camera. Vite production compilation removes the simulator branch/control and customer storage rejects media tagged as simulation in production. Production verification blocks physical getUserMedia explicitly rather than pretending a webcam was tested.
 
 Tests use deterministic timers for timing boundaries and real Chromium MediaRecorder against the synthetic canvas for integration. See [Phase 2 testing](PHASE_2_MANUAL_TESTING.md) and [implementation report](PHASE_2_IMPLEMENTATION.md).
+
+
+## Phase 3 implementation update
+
+Product-first shots derive from unique logical layout assignments in capture-policy.ts, bound separately from UI state and validated on Play and worker startRun. Rounds/countdown remain independent; Just Take Photos keeps 1–8 adjustable shots. Double strip requires four. See [additional-run rules](PHOTO_ASSIGNMENT.md).

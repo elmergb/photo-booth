@@ -1,0 +1,16 @@
+{
+  "version": "0.4.0",
+  "baselineTests": 102,
+  "tests": 114,
+  "typeScript": "passed",
+  "eslint": "passed",
+  "build": "passed",
+  "captureRegression": "passed",
+  "criticalExportSmoke": true,
+  "packagedOfflineExport": true,
+  "sourceMatchesPackage": true,
+  "physicalCameraTested": false,
+  "ownerAcceptance": false,
+  "installerGenerated": false,
+  "phase5Started": false
+}

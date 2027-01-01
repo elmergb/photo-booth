@@ -1,0 +1,5 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {resourcesSchema} from '../../shared/design/resources';
+import {assetExists} from '../configuration/load';
+export async function loadDesignResources(root:string,user:string){const parse=async(file:string)=>{const r=resourcesSchema.parse(JSON.parse(await fs.readFile(file,'utf8')));for(const s of r.stickers)if(!assetExists(user,s.asset)&&!assetExists(root,s.asset))throw Error('Missing sticker: '+s.asset);return r};const bundled=await parse(path.join(root,'config/stickers.json'));const file=path.join(user,'config/stickers.json');try{await fs.access(file)}catch{return {resources:bundled}}try{const resources=await parse(file);await fs.writeFile(file+'.good.tmp',JSON.stringify(resources));await fs.rename(file+'.good.tmp',file+'.good');return {resources}}catch{try{return {resources:await parse(file+'.good'),warning:'Sticker configuration rejected. Using last valid library.'}}catch{return {resources:bundled,warning:'Sticker configuration rejected. Using bundled library.'}}}}

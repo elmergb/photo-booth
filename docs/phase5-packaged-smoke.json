@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "version": "0.5.0",
+  "packaged": true,
+  "transport": "synthetic approved private interface redirected only in test process to loopback",
+  "physicalCameraUsed": false,
+  "physicalPhoneTested": false,
+  "qrActuallyDecoded": true,
+  "originalDimensions": [
+    3200,
+    2400
+  ],
+  "designDimensions": [
+    2400,
+    3000
+  ],
+  "videoBytePreserved": true,
+  "mobileGallery": true,
+  "mobileVideoPreview": true,
+  "mobileZipDownloaded": true,
+  "replacementPreservesDeadline": true,
+  "customerAAvailableDuringB": true,
+  "previousDesktopGrantDenied": true,
+  "permanentFallbackPreserved": true,
+  "shutdownCleanup": true,
+  "pageErrors": []
+}

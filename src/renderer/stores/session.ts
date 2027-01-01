@@ -1,14 +1,15 @@
+import {captureBinding} from './capture-binding';
 import {create} from 'zustand';
 import type {Catalog} from '../../shared/catalog';
-export type Stage='welcome'|'products'|'layouts'|'templates'|'camera'|'gallery';
-export interface SessionState {sessionId:string;mode:'product'|'photos'|null;productId?:string;layoutId?:string;templateId?:string;delivery:'digital';favorites:string[];stage:Stage}
+export type Stage='welcome'|'products'|'layouts'|'templates'|'camera'|'gallery'|'assignment'|'editor'|'preview'|'designs'|'cart'|'export'|'delivery';
+export interface SessionState {sessionId:string;mode:'product'|'photos'|null;productId?:string;layoutId?:string;templateId?:string;delivery:'digital';favorites:string[];stage:Stage;creatingProduct?:boolean;activeDraftId?:string}
 const initial=():SessionState=>({sessionId:crypto.randomUUID(),mode:null,delivery:'digital',favorites:[],stage:'welcome'});
 export const useSession=create<SessionState>(()=>initial());
-export const resetSession=()=>useSession.setState(initial(),true);
-export function begin(mode:'product'|'photos'){useSession.setState({mode,stage:mode==='product'?'products':'camera'});}
+export const resetSession=()=>{captureBinding.free();useSession.setState(initial(),true)};
+export function begin(mode:'product'|'photos'){if(mode==='photos')captureBinding.free();useSession.setState({mode,stage:mode==='product'?'products':'camera'});}
 export function selectProduct(c:Catalog,id:string){const p=c.products.find(p=>p.id===id&&p.available);if(!p)return;const s=useSession.getState();const layoutId=s.layoutId&&p.layoutIds.includes(s.layoutId)?s.layoutId:undefined;const templateId=layoutId&&c.templates.some(t=>t.id===s.templateId&&t.available&&t.layoutIds.includes(layoutId))?s.templateId:undefined;useSession.setState({productId:id,layoutId,templateId});}
-export function selectLayout(c:Catalog,id:string){const s=useSession.getState();if(!c.products.find(p=>p.id===s.productId)?.layoutIds.includes(id))return;useSession.setState({layoutId:id,templateId:c.templates.some(t=>t.id===s.templateId&&t.available&&t.layoutIds.includes(id))?s.templateId:undefined});}
+export function selectLayout(c:Catalog,id:string){const s=useSession.getState();if(!c.products.find(p=>p.id===s.productId)?.layoutIds.includes(id))return;if(s.mode==='product'&&s.productId)captureBinding.product(c,s.productId,id);useSession.setState({layoutId:id,templateId:c.templates.some(t=>t.id===s.templateId&&t.available&&t.layoutIds.includes(id))?s.templateId:undefined});}
 export function selectTemplate(c:Catalog,id:string){const s=useSession.getState();if(c.templates.some(t=>t.id===id&&t.available&&s.layoutId&&t.layoutIds.includes(s.layoutId)))useSession.setState({templateId:id});}
-export function navigate(c:Catalog,stage:Stage){const s=useSession.getState();const layoutId=s.layoutId;if(stage==='products'&&s.mode!=='product')return;if(stage==='layouts'&&!c.products.some(p=>p.id===s.productId&&p.available))return;if(stage==='templates'&&(!layoutId||!c.products.find(p=>p.id===s.productId)?.layoutIds.includes(layoutId)))return;if(stage==='camera'&&s.mode!=='photos'&&!(layoutId&&c.templates.some(t=>t.id===s.templateId&&t.available&&t.layoutIds.includes(layoutId))))return;useSession.setState({stage});}
+export function navigate(c:Catalog,stage:Stage){const s=useSession.getState();const layoutId=s.layoutId;if(stage==='products'&&s.mode!=='product'&&!s.creatingProduct)return;if(stage==='layouts'&&!c.products.some(p=>p.id===s.productId&&p.available))return;if(stage==='templates'&&(!layoutId||!c.products.find(p=>p.id===s.productId)?.layoutIds.includes(layoutId)))return;if(stage==='camera'&&s.mode!=='photos'&&!(layoutId&&c.templates.some(t=>t.id===s.templateId&&t.available&&t.layoutIds.includes(layoutId))))return;if(stage==='camera'){if(s.mode==='product')captureBinding.product(c,s.productId!,s.layoutId!);else captureBinding.free()}useSession.setState({stage});}
 export function toggleFavorite(id:string){useSession.setState(s=>({favorites:s.favorites.includes(id)?s.favorites.filter(x=>x!==id):[...s.favorites,id]}));}
-export function progress(s:SessionState){return s.mode==='photos'?{current:1,total:1}:{current:({welcome:0,products:1,layouts:2,templates:3,camera:4,gallery:4} as const)[s.stage],total:4};}
+export function progress(s:SessionState){return s.mode==='photos'?{current:1,total:1}:{current:({welcome:0,products:1,layouts:2,templates:3,camera:4,gallery:4,assignment:4,editor:4,preview:4,designs:4,cart:4,export:4,delivery:4} as const)[s.stage],total:4};}

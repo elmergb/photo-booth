@@ -1,0 +1,145 @@
+[
+  {
+    "name": "fabric",
+    "version": "7.4.0",
+    "license": "MIT",
+    "engines": {
+      "node": ">=20.0.0"
+    },
+    "optionalDependencies": {
+      "jsdom": "^26.1.0",
+      "canvas": "^3.2.0"
+    },
+    "dist": {
+      "shasum": "a504ded4ee76e0f025f81b5350f62ccd414aaf01",
+      "tarball": "https://registry.npmjs.org/fabric/-/fabric-7.4.0.tgz",
+      "fileCount": 2410,
+      "integrity": "sha512-NalYDc3eifTl1C33zryQwpH6+XA/2ClxQrH9vkASkZw3tbkRmorpikhYMmxhUTmi7O3e9ODz0vOT8qfaCh9IVA==",
+      "signatures": [
+        {
+          "sig": "MEYCIQCl7k/1NisdlVehuEfkTw5EqYTqsALBw9YWQjZGs3yBaQIhAKYwusfEMM1q1oKyJgelpr1AHvKnQNt+wgWWbFieyzgv",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        }
+      ],
+      "attestations": {
+        "url": "https://registry.npmjs.org/-/npm/v1/attestations/fabric@7.4.0",
+        "provenance": {
+          "predicateType": "https://slsa.dev/provenance/v1"
+        }
+      },
+      "unpackedSize": 22222881
+    }
+  },
+  {
+    "name": "@fontsource/cormorant-garamond",
+    "version": "6.0.2",
+    "license": "OFL-1.1",
+    "dist": {
+      "shasum": "c2b7dd550badc110d613d6e6cbc444e41c3d730c",
+      "tarball": "https://registry.npmjs.org/@fontsource/cormorant-garamond/-/cormorant-garamond-6.0.2.tgz",
+      "fileCount": 148,
+      "integrity": "sha512-z+hNc03PJWWP/XQq663NWtdOQn+toDbSsCsDbblaT4DojPBrMduYjX8JGeeMcswbmuuYrlFlllAYIufMKeo1cQ==",
+      "signatures": [
+        {
+          "sig": "MEUCIQDQGRsgMht/RAKhbD4SX/nX3LgJTyhvLkCLzNvxI5cIEwIgKYXe3HXpDPrMJsr0Zf3qNJzGr9yrl7d/OuC74S/Msp8=",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        },
+        {
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+          "sig": "MEUCIQDBQDYlLgTTfopl7iIIafS7YVXIF6Dd7kuQ8sc9E4vGFAIgOEDxgFDGMWgMeyKpbMCh+Zws4tWKfNLe7qO+wBAZGFQ="
+        }
+      ],
+      "attestations": {
+        "url": "https://registry.npmjs.org/-/npm/v1/attestations/@fontsource%2fcormorant-garamond@6.0.2",
+        "provenance": {
+          "predicateType": "https://slsa.dev/provenance/v1"
+        }
+      },
+      "unpackedSize": 975894
+    }
+  },
+  {
+    "name": "@fontsource/caveat",
+    "version": "6.0.2",
+    "license": "OFL-1.1",
+    "dist": {
+      "shasum": "98b5a420a5931eb253bdb8c03ca59aeccfe9fc8e",
+      "tarball": "https://registry.npmjs.org/@fontsource/caveat/-/caveat-6.0.2.tgz",
+      "fileCount": 55,
+      "integrity": "sha512-HMitFJHIMwJNjwGKVQ+zvuMCIL4ldiX1RclYtCjqyAk/XzqnXuDfdOAcS0gCvsialDPJDoL+D6zZ1O2hbUxCCA==",
+      "signatures": [
+        {
+          "sig": "MEQCICznWQIJpb/nTFXVq8DVUlVg7EYFcApatfOrWUhSy/f+AiAXL5oJw6uBi40JNNBsVPGMP57x2xtddUYrqVv88PdZ0Q==",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        },
+        {
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+          "sig": "MEUCIQD2XpwrqiaQ+lHjk5K46JZ2lYR6ENcHa+Rq8Lf7cdTAlgIgR+fRJmcgZpCgswEAm5jOnMjDtKSS0ndZcVDzOQEgcUo="
+        }
+      ],
+      "attestations": {
+        "url": "https://registry.npmjs.org/-/npm/v1/attestations/@fontsource%2fcaveat@6.0.2",
+        "provenance": {
+          "predicateType": "https://slsa.dev/provenance/v1"
+        }
+      },
+      "unpackedSize": 627771
+    }
+  },
+  {
+    "name": "@fontsource/press-start-2p",
+    "version": "6.0.1",
+    "license": "OFL-1.1",
+    "dist": {
+      "shasum": "e955ce3f979d14ea74093d5d24fdeda9022162a0",
+      "tarball": "https://registry.npmjs.org/@fontsource/press-start-2p/-/press-start-2p-6.0.1.tgz",
+      "fileCount": 25,
+      "integrity": "sha512-yxBVthCbeA96Zxu08Svc4dfqd8Ux5TCH1SfOBxQF2H7XIF8AQTpm1iudS12dFKHfJHB9LaEZOLE7AfyVsZXX3g==",
+      "signatures": [
+        {
+          "sig": "MEUCIBlfYpE+Fi2vBszvRWKwV45yHKrv+HuxkjA4Ai2J2NNsAiEA3bsGKY7K+0mzd7lrwEadOiwYKAUAkur1rzwtEfdc7t8=",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        },
+        {
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+          "sig": "MEQCIBQ3lqwsZ6nO/AJi5/PlmwpJL5fcyHpcXM44CTbaJ9z+AiBFSrlVuJbBsKidfut5/6+/7XbzFsCtULMuDJi0STfz2Q=="
+        }
+      ],
+      "attestations": {
+        "url": "https://registry.npmjs.org/-/npm/v1/attestations/@fontsource%2fpress-start-2p@6.0.1",
+        "provenance": {
+          "predicateType": "https://slsa.dev/provenance/v1"
+        }
+      },
+      "unpackedSize": 66072
+    }
+  },
+  {
+    "name": "@fontsource/bebas-neue",
+    "version": "6.0.1",
+    "license": "OFL-1.1",
+    "dist": {
+      "shasum": "0a51b2799f0d14ae7a047f529c79ef7df07e5308",
+      "tarball": "https://registry.npmjs.org/@fontsource/bebas-neue/-/bebas-neue-6.0.1.tgz",
+      "fileCount": 16,
+      "integrity": "sha512-qZNDN7TWMmv1gmuhk4d3gHo3HKaXQZbeN0NseGuSG5a1b2YRwoE7F+A5qroXwbCNCrI71iLOQagbNyYpGWRkow==",
+      "signatures": [
+        {
+          "sig": "MEYCIQC7itCOmmfpS4/y7ujGl/l8V80/NVPFdZO4ld9daqwtJwIhAOEDgbJX0Chlxvhhov9mUoGk0JSLP9jCgx8N/efT3Qr4",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        },
+        {
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+          "sig": "MEUCIQDMzBBYmaN8huc+Pzq8MtFuVB97eGgnN1opuHETgadf8QIgDIpL4fF55cuKQojLC3S5I4mAOcVg5CyDVD/Kb+O8JNs="
+        }
+      ],
+      "attestations": {
+        "url": "https://registry.npmjs.org/-/npm/v1/attestations/@fontsource%2fbebas-neue@6.0.1",
+        "provenance": {
+          "predicateType": "https://slsa.dev/provenance/v1"
+        }
+      },
+      "unpackedSize": 44636
+    }
+  }
+]

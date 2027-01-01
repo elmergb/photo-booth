@@ -1,7 +1,6 @@
 # Domain models and relationships
 
-> Phase 2 superseding status: Phase 1 approved; camera setup, automatic capture, optional silent video, private session storage and gallery are implemented. The earlier Phase 1/future-roadmap prose below is historical where it conflicts. See [Phase 2 implementation](PHASE_2_IMPLEMENTATION.md) for current behavior, verified results and pending physical/macOS acceptance. Phase 3 is not authorized.
-
+> Phase 5 current status: version 0.5.0 adds independent temporary QR delivery snapshots and a mobile gallery. Ordinary End Session clears the desktop customer and source session while ready delivery snapshots keep their fixed remaining lifetime. App close, expiry, explicit revocation or interface loss ends access. Permanent exports remain separate. Physical phone acceptance is unverified. See [Phase 5 implementation](PHASE_5_IMPLEMENTATION.md). Older phase notes below are historical where they conflict.
 
 Media/session contracts in src/shared/camera.ts and src/shared/domain.ts and private per-session SQLite schema are implemented in Phase 2. Product editing/cart/export models below remain future contracts. IDs are opaque UUIDs; timestamps use UTC. Configuration and scene documents have explicit schema versions. Cross-entity ownership and compatibility checks are mandatory in addition to shape validation.
 
@@ -79,3 +78,18 @@ Each CustomizedProduct also references one ProductDefinition, one LayoutDefiniti
 Use foreign keys, same-session repository predicates and explicit transactional checks for ownership across relations. A composite session/id constraint is preferable where it can enforce this directly. Disable arbitrary SQL/extensions from the renderer. Restrict deletion cascades so cart deletion cannot cascade to originals.
 
 Migrations run before customer access and never automatically downgrade. Unknown newer schema versions fail with a recoverable diagnostic rather than destructive reset. Keep metadata migrations and scene migrations versioned separately. Crash recovery reconciles staged file commits before showing confirmed counts. Only acknowledged ready assets are selectable.
+
+
+## Phase 3 implementation update
+
+DesignDraft schema version 1 includes catalog snapshot, logical assignments, independent crop/filter values, ordered typed text/sticker/path elements, background/calendar settings and revision/status/timestamps. DraftRepository adds drafts and draft_photos tables to the private session database. See [models and limits](DESIGN_DRAFTS.md). Earlier delivery/cart models remain future contracts.
+
+
+## Phase 4 update
+
+Implemented carts, cart_items, export_jobs and export_items with per-session ownership, draft references, quantities, frozen scene/revision snapshots, individual results and content fingerprints. Schema user_version is 4; existing media/draft tables are retained. Permanent files are outside the database and cleanup roots. See [the concise Phase 4 guide](PHASE_4_IMPLEMENTATION.md).
+
+
+## Phase 5 concrete delivery models
+
+DeliverySnapshot privately owns its selected completed file allowlist, source fingerprint and coverage of frozen photo/video IDs and design revisions. GrantRecord owns a credential digest, fixed ready-time expiry, revocation state and bounded active-transfer leases. DesktopGrant exposes the current owner's QR and bounded previews; the mobile manifest exposes only public file ordinals, friendly names, dimensions/format and expiry. Neither browser receives paths, SQLite or editable scene documents. Normal session deletion and temporary snapshot expiry are independent; permanent export records remain a separate purpose.

@@ -15,3 +15,13 @@ Direct dependency licenses and engine/peer metadata are recorded in `dependency-
 ## Phase 2 effects and test media
 
 Countdown/shutter tones are original procedural Web Audio effects in src/renderer/features/camera/sounds.ts; there is no music, download or external service. The moving LEFT/RIGHT/SIMULATED test pattern is original canvas artwork compiled only for development. Documentation screenshots contain synthetic frames only; no private webcam/customer photos are included.
+
+
+## Phase 3 implementation update
+
+Fabric 7.4.0 browser distribution is MIT with vendor/fabric-browser/LICENSE and PROVENANCE.json. Cormorant Garamond 6.0.2, Caveat 6.0.2, Press Start 2P 6.0.1 and Bebas Neue 6.0.1 are SIL OFL 1.1; existing Inter Variable remains OFL. Package license files are retained. The 24 sticker SVGs and procedural template interpretations are original project artwork. See [font/artwork details](CREATIVE_EDITOR.md).
+
+
+## Phase 5 delivery dependencies
+
+`qrcode` 1.5.4 (MIT) generates actual PNG QR symbols; `yazl` 3.3.1 (MIT) streams ZIP output using Node streams. No web framework, remote script or cloud service was added. `jsqr` 1.4.0 (Apache-2.0) is a development-only actual QR decoder used for verification and is excluded from the runtime package. The mobile site reuses the bundled Inter OFL font; its video placeholder is original SVG artwork. QR/ZIP license files remain in installed production dependencies. Build-tool audit findings are summarized in the Phase 5 guide.

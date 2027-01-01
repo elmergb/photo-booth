@@ -1,0 +1,13 @@
+2:57:21 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+file:///C:/Users/edwar/source/repos/Pitik-Photobooth/node_modules/vite/dist/node/chunks/node.js:20516
+			throw new Error(`Port ${port} is already in use`);
+			      ^
+
+Error: Port 5173 is already in use
+    at httpServerStart (file:///C:/Users/edwar/source/repos/Pitik-Photobooth/node_modules/vite/dist/node/chunks/node.js:20516:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async startServer (file:///C:/Users/edwar/source/repos/Pitik-Photobooth/node_modules/vite/dist/node/chunks/node.js:26978:30)
+    at async Object.listen (file:///C:/Users/edwar/source/repos/Pitik-Photobooth/node_modules/vite/dist/node/chunks/node.js:26751:4)
+    at async file:///C:/Users/edwar/source/repos/Pitik-Photobooth/scripts/phase2-e2e.mjs:8:110
+
+Node.js v24.24.0

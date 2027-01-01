@@ -1,0 +1,27 @@
+{
+  "version": "0.3.0",
+  "sourceMatchesPackage": true,
+  "checkedBuildFiles": 41,
+  "mismatches": [],
+  "licenses": [
+    "/node_modules/@fontsource-variable/inter/LICENSE",
+    "/node_modules/@fontsource/bebas-neue/LICENSE",
+    "/node_modules/@fontsource/caveat/LICENSE",
+    "/node_modules/@fontsource/cormorant-garamond/LICENSE",
+    "/node_modules/@fontsource/press-start-2p/LICENSE",
+    "/node_modules/fabric/LICENSE"
+  ],
+  "artifacts": [
+    {
+      "file": "release/phase3/win-unpacked/Pitik.exe",
+      "bytes": 251025920,
+      "sha256": "f48835db0cf3a28b90d7e570f1d6a11b6f88489d6fedfb17d1e77c34fff48a89"
+    },
+    {
+      "file": "release/phase3/Pitik Setup 0.3.0.exe",
+      "bytes": 145089716,
+      "sha256": "ea633844a3a80e59914bebc9352b9b82320b104fafd45c646122a9c3f4b1fd78"
+    }
+  ],
+  "previousReleasesPreserved": true
+}

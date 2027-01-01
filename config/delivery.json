@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "expirationMinutes": 15,
+  "preferredPort": 47821,
+  "portAttempts": 5,
+  "wifiName": "",
+  "allowZipDownload": true,
+  "allowIndividualDownload": true,
+  "allowVideoDownload": true,
+  "includeOriginalPhotosByDefault": true,
+  "includeSelectedDesignsByDefault": true,
+  "includeVideosByDefault": false,
+  "storageBudgetMB": 1024,
+  "maxSnapshotMB": 512,
+  "reserveMB": 128,
+  "maxSnapshots": 12,
+  "maxFiles": 200,
+  "maxConcurrentDownloads": 8,
+  "maxDownloadsPerDelivery": 4,
+  "maxDownloadsPerClient": 2,
+  "maxTransferSeconds": 120
+}

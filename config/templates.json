@@ -66,7 +66,17 @@
       "style": "paint",
       "color": "#c7c7c7",
       "asset": "assets/preview-images/portrait.svg",
-      "available": true
+      "available": true,
+      "render": {
+        "photoArea": {
+          "x": 0.14,
+          "y": 0.15,
+          "w": 0.83,
+          "h": 0.75
+        },
+        "backgroundEditable": false,
+        "layers": []
+      }
     },
     {
       "id": "pinoy",
@@ -92,7 +102,17 @@
       "style": "calendar",
       "color": "#fff6e9",
       "asset": "assets/preview-images/portrait.svg",
-      "available": true
+      "available": true,
+      "render": {
+        "photoArea": {
+          "x": 0.025,
+          "y": 0.02,
+          "w": 0.95,
+          "h": 0.67
+        },
+        "backgroundEditable": true,
+        "layers": []
+      }
     },
     {
       "id": "blue",
@@ -118,7 +138,17 @@
       "style": "blue",
       "color": "#a9c5dc",
       "asset": "assets/preview-images/portrait.svg",
-      "available": true
+      "available": true,
+      "render": {
+        "photoArea": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "backgroundEditable": true,
+        "layers": []
+      }
     },
     {
       "id": "film",
@@ -144,7 +174,17 @@
       "style": "film",
       "color": "#191919",
       "asset": "assets/preview-images/portrait.svg",
-      "available": true
+      "available": true,
+      "render": {
+        "photoArea": {
+          "x": 0.035,
+          "y": 0.015,
+          "w": 0.93,
+          "h": 0.97
+        },
+        "backgroundEditable": true,
+        "layers": []
+      }
     },
     {
       "id": "scrap",
@@ -170,7 +210,17 @@
       "style": "scrapbook",
       "color": "#ead9bf",
       "asset": "assets/preview-images/portrait.svg",
-      "available": true
+      "available": true,
+      "render": {
+        "photoArea": {
+          "x": 0.02,
+          "y": 0.02,
+          "w": 0.96,
+          "h": 0.96
+        },
+        "backgroundEditable": true,
+        "layers": []
+      }
     },
     {
       "id": "cover",
@@ -196,7 +246,17 @@
       "style": "editorial",
       "color": "#f6e5e2",
       "asset": "assets/preview-images/portrait.svg",
-      "available": true
+      "available": true,
+      "render": {
+        "photoArea": {
+          "x": 0,
+          "y": 0.045,
+          "w": 1,
+          "h": 0.95
+        },
+        "backgroundEditable": true,
+        "layers": []
+      }
     }
   ]
 }

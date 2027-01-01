@@ -1,0 +1,75 @@
+{
+  "bugs": {
+    "url": "https://github.com/fabricjs/fabric.js/issues"
+  },
+  "dist": {
+    "shasum": "2db6744f2522a056b65ac12dba6ed4b3a6fddd0f",
+    "tarball": "https://registry.npmjs.org/@fabricjs/core/-/core-7.5.0-beta.1.tgz",
+    "fileCount": 254,
+    "integrity": "sha512-Un5gq6ZvUv0kfF4RRYMbXdYk/QTKhPYB37tuBLH4FGPmHscfK+QQyuYoKBRdmdFL3makcQb6HAxlk2xaJ6Ia6g==",
+    "signatures": [
+      {
+        "sig": "MEYCIQCUqba9cIrCJT7HRUOSpqa9uuSYRWLqV71wZUwrhxl+igIhAJuqotXkWKHgApnKyTkZt+FhHK1hNdnmpum2kzsYEfCF",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      },
+      {
+        "sig": "MEUCIFB0p5en3PxNdQfpDXz/j2RldYt7A4cAYmFVB5KosisgAiEA/++Yh85uZrbapKjxiB2V75V+zxWABAGcgBl97Q/JccE=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "unpackedSize": 2939246
+  },
+  "name": "@fabricjs/core",
+  "_from": "file:fabricjs-core-7.5.0-beta.1.tgz",
+  "types": "./dist/index.d.ts",
+  "module": "./dist/index.mjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "license": "MIT",
+  "_npmUser": {
+    "name": "asturur",
+    "email": "andreabogazzi79@gmail.com"
+  },
+  "homepage": "http://fabricjs.com/",
+  "_resolved": "/private/var/folders/w0/p7nfvzl97ks3wp5zdld610440000gn/T/b45de4d018c0894d0f2bc7b3258d23ab/fabricjs-core-7.5.0-beta.1.tgz",
+  "_integrity": "sha512-Un5gq6ZvUv0kfF4RRYMbXdYk/QTKhPYB37tuBLH4FGPmHscfK+QQyuYoKBRdmdFL3makcQb6HAxlk2xaJ6Ia6g==",
+  "repository": {
+    "url": "git+https://github.com/fabricjs/fabric.js.git",
+    "type": "git",
+    "directory": "packages/core"
+  },
+  "_npmVersion": "11.9.0",
+  "description": "Environment-neutral Fabric.js core package.",
+  "directories": {},
+  "maintainers": [
+    {
+      "name": "kangax",
+      "email": "kangax@gmail.com"
+    },
+    {
+      "name": "asturur",
+      "email": "andreabogazzi79@gmail.com"
+    }
+  ],
+  "sideEffects": false,
+  "_nodeVersion": "24.14.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "_hasShrinkwrap": false,
+  "_npmOperationalInternal": {
+    "tmp": "tmp/core_7.5.0-beta.1_1793478368378_0.004062526104404829",
+    "host": "s3://npm-registry-packages-npm-production"
+  },
+  "_id": "@fabricjs/core@7.5.0-beta.1",
+  "version": "7.5.0-beta.1"
+}

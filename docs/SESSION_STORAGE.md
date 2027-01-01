@@ -1,6 +1,6 @@
 # Session storage and privacy
 
-All customer files are private under Electron's platform-appropriate userData/sessions root. Normal Windows location is `%APPDATA%\Pitik\sessions`; use the running app's app.getPath('userData') for the authoritative location when an explicit user-data-dir override is used. Nothing is written to source assets, installation resources or a publicly served project directory. Tests use fresh OS temporary roots, not customer folders.
+Active customer files are private under Electron's platform-appropriate userData/sessions root. Phase 5 authorized delivery copies live separately under userData/deliveries. Normal Windows location is `%APPDATA%\Pitik\sessions`; use the running app's app.getPath('userData') for the authoritative location when an explicit user-data-dir override is used. Nothing is written to source assets, installation resources or a publicly served project directory. Tests use fresh OS temporary roots, not customer folders.
 
 ```text
 userData/sessions/<session-uuid>/
@@ -29,12 +29,27 @@ Before a run, statfs available bytes are compared with a conservative uncompress
 
 ## Isolation, cleanup and inactivity
 
-Renderer media URLs are opaque `pitik://media/<session>/<asset>` identifiers; they never reveal arbitrary filesystem paths. Every request is checked against the active session and stored asset allowlist, with realpath containment and no-store response caching. Previous sessions cannot be queried by guessing IDs. Ending a session stops/finalizes work, releases the camera and sounds, revokes access, clears customer state/favorites and seals/deletes that session's private directory. Locked-file failures leave a sealed session and retry cleanup at startup.
+Renderer media URLs are opaque `pitik://media/<session>/<asset>` identifiers; they never reveal arbitrary filesystem paths. Every request is checked against the active session and stored asset allowlist, with realpath containment and no-store response caching. Previous sessions cannot be queried by guessing IDs. Ending a session stops/finalizes work, releases the camera and sounds, revokes active-session access, clears customer state/favorites and seals/deletes that session's private directory. Locked-file failures leave a sealed session and retry cleanup at startup.
 
-Initial configurable inactivity values are ten minutes plus a 60-second warning. Pointer/keyboard activity resets the timer; animations do not. Active countdown/capture/recording finalization/pending persistence and recovery suppress cleanup. A safely paused run can time out after warning; stopping drains its pending work first. Warning actions allow continuing or explicitly ending. UI always warns that temporary media has not been exported; Phase 4 export does not exist yet.
+Initial configurable inactivity values are ten minutes plus a 60-second warning. Pointer/keyboard activity resets the timer; animations do not. Active countdown/capture/recording finalization/pending persistence and recovery suppress cleanup. A safely paused run can time out after warning; stopping drains its pending work first. Warning actions allow continuing or explicitly ending. UI warns about media without a permanent copy. On the QR screen, Done checks coverage and warns before discarding any media not included in the ready link.
 
 Unexpected renderer exit/close fallback seals the session. On startup interrupted sessions are retained privately up to the configured 24-hour default; ended/sealed cleanup retries immediately. A normal application close asks before ending a media session and gives renderer finalization an opportunity, with a bounded fallback to interruption sealing. OS suspend/lock sends a pause signal and never resumes capture automatically.
 
 Operator recovery access remains unresolved: there is no admin dashboard or customer-facing recovery browser. Retention does not imply that recovery can be performed through a finished operator UI. Corrupt/unknown database directories are conservatively sealed rather than exposed or blindly deleted; an operator policy for such cases remains a release-hardening task. Normal deletion is not forensic erasure. No application-level encryption-at-rest, administrator isolation, upload or external delivery is claimed.
 
 The provisional interrupted-retention age is measured from session creation, not the last captured photo or time of interruption. Review that policy before prolonged event operation; it is not a guaranteed recovery window after a crash. Active in-flight persistence and recording finalization never trigger inactivity deletion, including after a pause request.
+
+
+## Phase 3 implementation update
+
+Private sessions add drafts/draft_photos tables, bounded PNG design previews and natural 1600px JPEG editor derivatives under thumbnails. Originals stay unchanged. Writes check reserve space, validate references and use optimistic revisions. Editing invalidates an older preview. Session cleanup removes/seals these files together and clears image references/history. See [draft persistence](DESIGN_DRAFTS.md).
+
+
+## Phase 4 update
+
+Session cleanup also removes cart/export metadata, never permanent destination folders. Native-picked destinations are checked against real protected application/session roots. Individual results retain retry state and frozen revisions privately. Cleanup waits for export settlement, including renderer interruptions. Unchanged exported content does not repeat the unsaved warning. See [the concise Phase 4 guide](PHASE_4_IMPLEMENTATION.md).
+
+
+## Phase 5 delivery exception
+
+Ready allowlisted outputs and thumbnails live in separate userData/deliveries/<snapshot-uuid> directories. Original photos/videos use immutable NTFS hard links when supported, otherwise exclusive copies. Ordinary End Session unlinks source-session files and clears the desktop QR and all customer state; the independent selected snapshot remains available for its fixed ready-time TTL. It contains no customer-accessible draft/SQLite data. Delivery jobs are marked purpose=delivery in schema version 5 and never count as permanent exports. Expiry denies new requests immediately; started transfers may finish within their existing 120-second maximum. Explicit End sharing and app shutdown abort transfers. Cleanup retries file locks and reconciles owned UUID delivery folders at startup without resuming old grants or traversing permanent destinations. Symlink/junction delivery roots and escaping files are rejected. See [Phase 5](PHASE_5_IMPLEMENTATION.md).

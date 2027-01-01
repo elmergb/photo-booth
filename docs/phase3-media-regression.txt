@@ -1,0 +1,13 @@
+Screenshot setup-1366
+Screenshot setup-1440
+Screenshot setup-1920
+Screenshot setup-980
+Screenshot paused
+Screenshot immersive
+Screenshot gallery-two
+Screenshot gallery-1366
+Screenshot gallery-1440
+Screenshot gallery-1920
+Screenshot gallery-980
+Screenshot photo-lightbox
+PASS Phase 2 synthetic real MediaRecorder, storage, mirror, gallery and cleanup

@@ -1,7 +1,6 @@
 # Customer workflow
 
-> Phase 2 superseding status: Phase 1 approved; camera setup, automatic capture, optional silent video, private session storage and gallery are implemented. The earlier Phase 1/future-roadmap prose below is historical where it conflicts. See [Phase 2 implementation](PHASE_2_IMPLEMENTATION.md) for current behavior, verified results and pending physical/macOS acceptance. Phase 3 is not authorized.
-
+> Phase 5 current status: version 0.5.0 adds independent temporary QR delivery snapshots and a mobile gallery. Ordinary End Session clears the desktop customer and source session while ready delivery snapshots keep their fixed remaining lifetime. App close, expiry, explicit revocation or interface loss ends access. Permanent exports remain separate. Physical phone acceptance is unverified. See [Phase 5 implementation](PHASE_5_IMPLEMENTATION.md). Older phase notes below are historical where they conflict.
 
 Welcome, catalog selections, camera, automatic capture, video and gallery are implemented through Phase 2. Assignment/editor/cart/export/QR steps below remain future target behavior. See [Architecture](ARCHITECTURE.md) for capture transitions and privacy boundaries.
 
@@ -25,7 +24,7 @@ Gallery offers three independent actions:
 2. **Create a product**: product → layout → template → assign existing photos → edit → preview → cart → export. Skip camera setup when existing photos suffice; taking more is optional.
 3. **Take more photos**: camera setup → automatic capture → return to the same gallery, appending a new run and preserving all previous photos and products.
 
-Once Phase 5 is implemented and a delivery server is ready, offer “Get QR code” alongside local export, with same-network and expiration information. Until then, no pretend QR, broken action or cloud-upload implication is shown.
+Get QR code opens explicit media selection, then private-network approval and a real temporary code. Save everything can switch to QR download or Save to computer. See the Phase 5 guide for connection steps and independent delivery expiry.
 
 ## Setup and automatic capture
 
@@ -58,3 +57,13 @@ The header has PITIK branding, contextual back, progress only where meaningful, 
 End Session warns about unexported media, confirms explicitly, stops camera/recording, revokes delivery, seals the session, clears customer-visible state and queues private cleanup. Exported files remain untouched. Welcome then starts an isolated session. Inactivity warns before the same end flow; active capture/export suppresses the timeout. Interrupted recovery is attended and never exposes previous customer thumbnails at Welcome.
 
 Keyboard order follows the task. Enter/Space activate focused buttons; Escape closes non-destructive dialogs or pauses before exit confirmation; Delete removes only a selected editable object while the editor canvas is focused. No global shortcuts fire while typing. Focus moves into dialogs and returns to the trigger on close. Fullscreen has an obvious reversible control. Touch does not require hover-only actions.
+
+
+## Phase 3 implementation update
+
+Product-first customers continue through Build My Design without reselection. Photo-first customers create products from existing media without recapture. My Designs supports independent reuse, continued editing, duplication and confirmed deletion. Save Design is temporary. See [detailed workflows](PHOTO_ASSIGNMENT.md).
+
+
+## Phase 4 update
+
+Preview → Add to cart → Save digital copies → select files/options → native destination chooser → actual progress → completion/Open folder. Gallery Save photos needs no product/cart. Save everything permits mixed selections. Saved copies survive End Session; newer design edits require another copy. See [the concise Phase 4 guide](PHASE_4_IMPLEMENTATION.md).

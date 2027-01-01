@@ -1,7 +1,6 @@
 # Development roadmap
 
-> Phase 2 superseding status: Phase 1 approved; camera setup, automatic capture, optional silent video, private session storage and gallery are implemented. The earlier Phase 1/future-roadmap prose below is historical where it conflicts. See [Phase 2 implementation](PHASE_2_IMPLEMENTATION.md) for current behavior, verified results and pending physical/macOS acceptance. Phase 3 is not authorized.
-
+> Phase 5 current status: version 0.5.0 adds independent temporary QR delivery snapshots and a mobile gallery. Ordinary End Session clears the desktop customer and source session while ready delivery snapshots keep their fixed remaining lifetime. App close, expiry, explicit revocation or interface loss ends access. Permanent exports remain separate. Physical phone acceptance is unverified. See [Phase 5 implementation](PHASE_5_IMPLEMENTATION.md). Older phase notes below are historical where they conflict.
 
 This document defines proposed phase gates. Phase 0 is approved. Phase 2 is implemented for owner review; physical camera/macOS acceptance remains pending. Current verification is in PHASE_2_IMPLEMENTATION.md. See [Open questions](OPEN_QUESTIONS.md) for decisions and [Architecture](ARCHITECTURE.md) for technical contracts.
 
@@ -9,7 +8,7 @@ This document defines proposed phase gates. Phase 0 is approved. Phase 2 is impl
 
 Deliver the seven requested documents: stack/justification, architecture/folders, customer workflows, models, capture state machine, reuse/rendering/storage strategy, cross-platform considerations, risks, roadmap, acceptance criteria and decision register.
 
-Acceptance: inspect the actual workspace and applicable instructions; distinguish proposed from verified functionality; review all four reference screens; cite official compatibility sources; identify remaining dependency/runtime validation; validate documentation links and Markdown fences; record unrun implementation checks honestly. Architecture and Phase 1 have been approved. Phase 2 is authorized; Phase 3 still needs explicit approval. This gate is not satisfied by silence or elapsed time.
+Acceptance: inspect the actual workspace and applicable instructions; distinguish proposed from verified functionality; review all four reference screens; cite official compatibility sources; identify remaining dependency/runtime validation; validate documentation links and Markdown fences; record unrun implementation checks honestly. Architecture and Phase 1 have been approved. Phase 3 was explicitly authorized and is implemented. Phase 4 still requires explicit owner approval.
 
 ## Phase 1 — Foundation and UI
 
@@ -47,7 +46,7 @@ Automated checks: duplication/deletion invariants, quantity rules, export dimens
 
 Implement embedded temporary session-scoped LAN delivery, explicit delivery selection, real QR encoding, mobile download page, grant expiry/revoke, lifecycle cleanup and network error handling. Introduce only dependencies needed for QR/local delivery.
 
-Acceptance: phone on an accessible approved network downloads only selected files with a valid unexpired grant; expired/revoked/wrong-session requests fail; no directory listing/arbitrary paths/other-session assets are exposed. Server is stopped or grants revoked on session end. Demonstrate download from an actual phone; same-host self-check alone is insufficient. Offline/core local export remains available if LAN delivery fails. Disclose same-network limitations and whether transport is unencrypted. Firewall/client isolation/interface change failures have useful fallbacks. No fake functional QR.
+Acceptance: phone on an accessible approved network downloads only selected files with a valid unexpired grant; expired/revoked/wrong-session requests fail; no directory listing/arbitrary paths/other-session assets are exposed. Ordinary session end clears desktop access while prepared independent snapshots remain available for their fixed TTL; explicit revocation, expiry, interface loss and app shutdown end access. Demonstrate download from an actual phone; same-host self-check alone is insufficient. Offline/core local export remains available if LAN delivery fails. Disclose same-network limitations and whether transport is unencrypted. Firewall/client isolation/interface change failures have useful fallbacks. No fake functional QR.
 
 Automated checks: authorization scoping, allowlist/expiry/revocation on every request, safe filenames, request limits and cleanup races. Manual checks: Windows and macOS firewall behavior, actual mobile browser downloads, guest Wi-Fi isolation, interface change and server restart. Do not frame any untested network condition as supported.
 
@@ -91,3 +90,13 @@ Confirm exact minimum OS versions against the selected Electron release and depe
 For every implemented phase run the available unit/integration tests, TypeScript checks, lint and production build, and verify real app startup where possible. Record commands, outcomes and blocked checks. Review the target screen sizes and manual scenarios for changed features. Report changed files, known failures, platform limits and reproducible manual instructions. Avoid tests that merely copy the implementation; test invariants and observable failures.
 
 For Phase 0 only, verify the seven files exist, relative document links resolve, Markdown fences are balanced and all fourteen requested planning topics have coverage. No test/typecheck/lint/startup or responsive-layout pass can be claimed without an implementation. The approval record remains pending until the user approves.
+
+
+## Phase 3 implementation update
+
+Phase 3A–G are implemented: capture correction, draft foundation, assignment, shared rendering, creative tools, My Designs and stabilization. Physical camera, macOS/M5, installer and prolonged-event acceptance remain separate. Phase 4 requires approval and output specifications. No cart, permanent export, QR or printer work has begun.
+
+
+## Phase 4 update
+
+Phase 4 is implemented for owner review. Camera/visual/export acceptance is owned by the project owner. No installer is required for this review. QR/mobile delivery remains Phase 5 and requires explicit approval. See [the concise Phase 4 guide](PHASE_4_IMPLEMENTATION.md).

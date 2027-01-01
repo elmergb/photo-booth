@@ -4,7 +4,7 @@
 
 Phase 1 is approved and Phase 2 is authorized. Customer-adjustable preview/save mirroring preserves natural immutable originals. Offline procedural beep/shutter with mute is approved. Automatic three-second inter-round preparation is approved. Optional explicitly consented continuous and per-shot silent recording modes are approved. Configurable inactivity and both standard/immersive camera presentations are approved. Initial configurable defaults: ten inactive minutes, 60-second warning, three-second clips, 64MiB reserve and 24-hour interrupted-session retention. The latter retention/resource values are documented recommendations pending operational review, not finalized legal/event policy.
 
-B1/B3 and inactivity behavior are resolved for this phase. B2 hardware budgets, attended recovery access, final retention policy, physical output sizes, export/quantity, LAN privacy, signing and Mac/M5 hardware verification remain open for their phases. Export, assignment/editor/cart and QR are deferred. Phase 3 has not started and needs explicit approval.
+B1/B3 and inactivity behavior are resolved for this phase. B2 hardware budgets, attended recovery access, final retention policy, physical output sizes, export/quantity, LAN privacy, signing and Mac/M5 hardware verification remain open for their phases. Assignment/editor are implemented in Phase 3. Permanent export, cart and QR remain deferred; Phase 4 needs explicit approval.
 
 The Phase 0/1 register below is historical; this section and PHASE_2_IMPLEMENTATION.md govern current status.
 
@@ -63,3 +63,8 @@ If A1 alone is approved, Phase 1 can proceed with the current folder and provisi
 | macOS / Apple Silicon compatibility | Not tested |
 
 After approval, record the user's decision and any changes here. Keep these documents aligned as implementations resolve open questions; do not mark an unverified assumption as a passed acceptance criterion.
+
+
+## Phase 3 decisions
+
+Fabric 7.4.0 stable browser distribution avoids server-native dependencies. Five local OFL fonts and 24 original stickers are provided. Calendar uses English labels, Sunday start and years 1900–2200, without holidays. Designs are temporary. Physical output dimensions/bleed/DPI, permanent delivery, recovery UI, signing and macOS/M5 verification remain open.

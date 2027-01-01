@@ -1,3 +1,10 @@
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/caveat/400.css';
+import '@fontsource/press-start-2p/400.css';
+import '@fontsource/bebas-neue/400.css';
+import './styles/designs.css';
+import './styles/commerce.css';
+import './styles/delivery.css';
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import '@fontsource-variable/inter';
@@ -5,4 +12,4 @@ import '@fontsource-variable/inter/wght-italic.css';
 import './styles/theme.css';
 import './styles/camera.css';
 import {App} from './app/App';
-createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+if(new URLSearchParams(location.search).has('render'))void import('./features/commerce/render-export').then(m=>m.renderExport());else createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);

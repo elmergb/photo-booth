@@ -1,0 +1,16 @@
+{
+  "version": "0.3.0",
+  "tests": 102,
+  "baselineTests": 67,
+  "developmentPassed": true,
+  "packagedPassed": true,
+  "sourceMatchesPackage": true,
+  "softwareHighDpi": {
+    "devicePixelRatio": 2,
+    "backingScale": 1.997982805821046
+  },
+  "physicalCameraTested": false,
+  "macOSTested": false,
+  "installerInstalled": false,
+  "phase4Started": false
+}
